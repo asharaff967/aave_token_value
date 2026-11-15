@@ -185,3 +185,46 @@ Spoke-level data (which spoke the borrowing comes from) is available through `sp
 7. Rolling windows: the Aave v3 one-year APY window and the v4 six-month daily window both move forward every day. Pull and cache soon.
 8. DefiLlama groups tokens by symbol within a chain, so bridged and native variants with the same symbol are merged.
 9. Daily cutoff alignment: DefiLlama sizes and Coinbase opens are at 00:00 UTC. Aave API APYs are daily averages and DefiLlama pool charts are stamped about 23:01 UTC. The transforms will document which day each is assigned to.
+
+## Addendum: The Graph, tested with a key (2026-11-15)
+
+This supersedes row 12 and the "untested" notes above. Subgraph IDs are from Aave's public `protocol-subgraphs` README.
+
+| Deployment | Result | Rate history from |
+|---|---|---|
+| Ethereum v3 (Core) | Works, 68 reserves | 2023-01-27 |
+| Ethereum v3 Lido/Prime | Works, 9 reserves | 2024-07-29 |
+| Ethereum v3 EtherFi | Works, 4 reserves | 2024-09-09 |
+| Polygon, Avalanche v3 | Works | 2022-03-12 |
+| Arbitrum, Optimism v3 | Works | 2022-03-15 / 16 |
+| Base v3 | Works | 2023-08-22 |
+| Gnosis v3 | Works | 2023-11-07 |
+| BNB v3 | Works | 2024-01-23 |
+| Scroll v3 | Works | 2024-02-09 |
+| ZKsync v3 | Works | 2024-09-20 |
+| Linea v3 | Works | 2025-02-11 |
+| Sonic v3 | Works | 2025-03-03 |
+| X Layer v3 | Works | 2026-03-29 |
+| Monad v3 | Works | 2026-07-01 |
+| Ethereum v2 | Works, 60 reserves | 2020-11-30 |
+| Polygon v2 | Works | 2021-03-31 |
+| Avalanche v2 | Works | 2021-10-04 |
+| Celo, Ink, MegaETH v3 | Listed but not served ("no allocations") | none |
+| Soneium v3 | Indexer error (HTTP 400) | none |
+| Plasma, Mantle, Horizon v3 | No subgraph listed | none |
+
+What it gives: point-in-time queries (`reserves(block: {number: N})`) return every reserve's state at a chosen block: variable borrow rate, supply rate, **reserve factor**, total supplied, variable debt, utilization, in raw on-chain units (rates in ray, 1e27; amounts in token base units; reserve factor in basis points). Verified on Ethereum v3 at the 00:00 UTC blocks of 2023-02-01 and 2024-01-01. The block for a timestamp comes from DefiLlama's free `coins.llama.fi/block/{chain}/{timestamp}` (tested for Ethereum only).
+
+Rates are APR as stored on-chain, not compounded APY. Reserve factor history comes from the point-in-time reserve state; the `ReserveConfigurationHistoryItem` entity has no reserve factor field.
+
+Query budget: one query per subgraph per day. About 20 subgraphs × up to 1,700 days is roughly 20,000 queries, inside the free 100,000 per month.
+
+Remaining gaps after adding The Graph:
+
+| Chain | Gap | Size today |
+|---|---|---|
+| Plasma | Rates missing 2025-09-26 to 2025-11-15 (Aave API covers the rest) | $657M borrowed |
+| Celo | Rates missing 2025-04-10 to 2025-11-15 | $0.6M borrowed |
+| Ink, Soneium | Rates missing before 2025-11-16; Ink also has no size history | $58M, under $0.1M |
+| Mantle, MegaETH | None: launched in 2026, inside the Aave API window | |
+| Horizon | Rates from the Aave API only (launched about 2025-11) | $82M borrowed |
