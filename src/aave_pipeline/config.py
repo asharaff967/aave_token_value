@@ -57,3 +57,45 @@ PHASE2_POOLS = [
 LLAMA_SYMBOL = {("Plasma", "USDT"): "USDT0", ("Plasma", "WETH"): "WETH"}
 
 FOCUS_CHAINS = ["Ethereum", "Arbitrum", "Base", "Plasma", "Monad"]
+
+
+# ---- Phase 3: every reserve ------------------------------------------------
+# Chain names follow DefiLlama's fee tables so the panel joins to them directly.
+ALL_SUBGRAPHS = {
+    ("Ethereum", "v3", "Core"): "Cd2gEDVeqnjBn1hSeqFMitw8Q1iiyV9FYUZkLNRcL87g",
+    ("Ethereum", "v3", "Prime (Lido)"): "5vxMbXRhG1oQr55MWC5j6qg78waWujx1wjeuEWDA6j3",
+    ("Ethereum", "v3", "EtherFi"): "8o4HGApJkAqnvxAHShG4w5xiXihHyL7HkeDdQdRUYmqZ",
+    ("Polygon", "v3", "Core"): "Co2URyXjnxaw8WqxKyVHdirq9Ahhm5vcTs4dMedAq211",
+    ("Avalanche", "v3", "Core"): "2h9woxy8RTjHu1HJsCEnmzpPHFArU33avmUh4f71JpVn",
+    ("Arbitrum", "v3", "Core"): "DLuE98kEb5pQNXAcKFQGQgfSQ57Xdou4jnVbAEqMfy3B",
+    ("OP Mainnet", "v3", "Core"): "DSfLz8oQBUeU5atALgUFQKMTSYV9mZAVYp4noLSXAfvb",
+    ("Gnosis", "v3", "Core"): "HtcDaL8L8iZ2KQNNS44EBVmLruzxuNAz1RkBYdui1QUT",
+    ("BSC", "v3", "Core"): "7Jk85XgkV1MQ7u56hD8rr65rfASbayJXopugWkUoBMnZ",
+    ("Base", "v3", "Core"): "GQFbb95cE6d8mV989mL5figjaGaKCQB3xqYrr1bRyXqF",
+    ("Scroll", "v3", "Core"): "74JwenoHZb2aAYVGCCSdPWzi9mm745dyHyQQVoZ7Sbub",
+    ("ZKsync Era", "v3", "Core"): "ENYSc8G3WvrbhWH8UZHrqPWYRcuyCaNmaTmoVp7uzabM",
+    ("Linea", "v3", "Core"): "Gz2kjnmRV1fQj3R8cssoZa5y9VTanhrDo4Mh7nWW1wHa",
+    ("Sonic", "v3", "Core"): "FQcacc4ZJaQVS9euWb76nvpSq2GxavBnUM6DU6tmspbi",
+    ("X Layer", "v3", "Core"): "3sfF6x49emXFzMov1q7AvRVCkVZpSTZxuKeLDXZY53sE",
+    ("Monad", "v3", "Core"): "H36q2dDvJHQP1A2ayzL1XpjoB5aKuMZcB8iLa7nR3X3D",
+    ("Ethereum", "v2", "Core"): "8wR23o1zkS4gpLqLNU4kG3JHYVucqGyopL5utGxP2q1N",
+    ("Polygon", "v2", "Core"): "H1Et77RZh3XEf27vkAmJyzgCME2RSFLtDS2f4PPW6CGp",
+    ("Avalanche", "v2", "Core"): "EZvK18pMhwiCjxwesRLTg81fP33WnR6BnZe5Cvma3H1C",
+}
+
+# v3 markets with no working subgraph: Aave API market name -> (chain, market, DefiLlama slug).
+# Rates come from the Aave API (last 365 days), sizes from DefiLlama.
+API_ONLY_MARKETS = {
+    "AaveV3Plasma": ("Plasma", "Core", "aave-v3"),
+    "AaveV3Mantle": ("Mantle", "Core", "aave-v3"),
+    "AaveV3Celo": ("Celo", "Core", "aave-v3"),
+    "AaveV3MegaETH": ("MegaETH", "Core", "aave-v3"),
+    "AaveV3Soneium": ("Soneium", "Core", "aave-v3"),
+    "AaveV3Ink": ("Ink", "Core", None),  # not tracked by DefiLlama
+    "AaveV3EthereumHorizon": ("Ethereum", "Horizon", "aave-horizon-rwa"),
+}
+
+V4_CHAIN_IDS = [1, 5042, 8453, 43114]
+
+# Not in the pool panel (sizes are in the DefiLlama chain series only):
+# v1 Ethereum, Aave Arc, Aave Aptos, v3 Fantom and Harmony. Together under 0.1% of borrowed.

@@ -73,7 +73,9 @@ def _by_focus_chain(chain_daily, col):
     return w.reindex(columns=[c for c in CHAIN_COLOR if c in w.columns])
 
 
-def chart_a(chain_daily, events):
+def chart_a(chain_daily, events, name="a_supplied_borrowed_by_chain.png",
+            subtitle="All versions, USD at 00:00 UTC each day. Supplied = DefiLlama TVL + borrowed. Same scale on both panels.",
+            note="Source: DefiLlama. Plasma supplied is understated (see data_quality.md)."):
     sup, bor = _by_focus_chain(chain_daily, "supplied_usd"), _by_focus_chain(chain_daily, "borrowed_usd")
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), sharey=True)
     for ax, w, t in [(axes[0], sup, "Supplied"), (axes[1], bor, "Borrowed")]:
@@ -87,11 +89,9 @@ def chart_a(chain_daily, events):
         ax.margins(x=0)
     key = _events(list(axes), events)
     axes[1].legend(loc="upper left", frameon=False, fontsize=9, ncols=2)
-    _title(fig, "Aave total supplied and total borrowed, by chain",
-           "All versions, USD at 00:00 UTC each day. Supplied = DefiLlama TVL + borrowed. Same scale on both panels.")
+    _title(fig, "Aave total supplied and total borrowed, by chain", subtitle)
     fig.subplots_adjust(left=0.055, right=0.99, top=0.83, bottom=0.14, wspace=0.05)
-    _finish(fig, "a_supplied_borrowed_by_chain.png", key,
-            "Source: DefiLlama. Plasma supplied is understated (see data_quality.md).")
+    _finish(fig, name, key, note)
 
 
 def chart_b(chain_daily):
@@ -126,7 +126,7 @@ def chart_c(pools, events):
     axes[0].yaxis.set_major_formatter(percent)
     axes[0].set_ylim(0, 1.02)
     axes[1].plot(d.index, d["borrow_apy"], color=LINE_B, linewidth=1.2)
-    axes[1].set_title("Variable borrow APY")
+    axes[1].set_title("Variable borrow APY (daily average)")
     axes[1].yaxis.set_major_formatter(percent)
     axes[1].set_ylim(0, None)
     axes[1].xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7]))
@@ -135,7 +135,7 @@ def chart_c(pools, events):
         ax.margins(x=0.005)
     key = _events(list(axes), events)
     _title(fig, "USDC on Aave v3 Ethereum (Core market): utilization and borrow APY",
-           "Daily state at 00:00 UTC. Separate panels because the two measures have different scales.")
+           "Utilization at 00:00 UTC. Borrow APY is the average over each UTC day. Separate panels because the scales differ.")
     fig.subplots_adjust(left=0.06, right=0.985, top=0.84, bottom=0.115, hspace=0.3)
     _finish(fig, "c_usdc_ethereum_utilization_apy.png", key, "Source: Aave v3 Ethereum subgraph (The Graph).")
 
@@ -172,3 +172,96 @@ def make_all(chain_daily, pools, prices, events):
     rev = chart_b(chain_daily)
     chart_c(pools, events)
     return {"revenue_share": rev, "indexed": chart_d(chain_daily, prices, events)}
+
+
+# ---------------------------------------------------------------- Phase 3 overview charts
+
+
+def _hbar(ax, values, fmt_label, color=LINE_A):
+    v = values[::-1]
+    ax.barh(v.index, v.values, color=color, height=0.62)
+    for i, (k, x) in enumerate(v.items()):
+        ax.text(x + values.max() * 0.012, i, fmt_label(k, x), va="center", fontsize=8.5, color=INK)
+    ax.set_xlim(0, values.max() * 1.3)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
+
+
+def _top_with_other(s, n):
+    s = s[s > 0].sort_values(ascending=False)
+    if len(s) > n:
+        s = pd.concat([s.head(n), pd.Series({f"Other ({len(s) - n})": s.iloc[n:].sum()})])
+    return s
+
+
+def overview_revenue_shares(panel, start, end):
+    w = panel[(panel["date"] >= start) & (panel["date"] <= end)]
+    by_chain = _top_with_other(w.groupby("chain")["est_revenue_usd"].sum(), 10)
+    by_group = w.groupby("asset_group")["est_revenue_usd"].sum().sort_values(ascending=False)
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for ax, s, t in [(axes[0], by_chain, "By chain"), (axes[1], by_group, "By asset group")]:
+        tot = s.sum()
+        _hbar(ax, s / tot, lambda k, x, s=s: f"{x * 100:.1f}%  ${s[k] / 1e6:,.1f}M")
+        ax.xaxis.set_major_formatter(percent)
+        ax.set_title(t)
+    _title(fig, "Share of estimated Aave revenue by chain and by asset group",
+           f"ESTIMATE: borrowed x average borrow rate x today's reserve factor, {start:%d %b %Y} to {end:%d %b %Y}. "
+           f"Total ${by_group.sum() / 1e6:,.1f}M.")
+    fig.subplots_adjust(left=0.1, right=0.98, top=0.82, bottom=0.1, wspace=0.32)
+    _finish(fig, "o2_est_revenue_share_chain_asset_group.png",
+            note="Excludes flash loan fees, liquidation fees, GHO interest and V4 risk premiums. Sources: The Graph, Aave APIs, DefiLlama.")
+    return by_chain, by_group
+
+
+def overview_util_rates(panel):
+    assets = ["USDC", "USDT", "WETH", "WBTC"]
+    fig, axes = plt.subplots(2, 4, figsize=(14, 6.4), sharex=True, sharey="row")
+    d = panel[(panel["version"] == "v3") & (panel["market"] == "Core") & (panel["date"] >= "2023-01-01")]
+    for j, a in enumerate(assets):
+        syms = {"USDT": ["USDT", "USDT0", "USD\u20ae0", "USD\u20ae"]}.get(a, [a])
+        for chain in FOCUS_CHAINS:
+            g = d[(d["chain"] == chain) & d["asset"].isin(syms)].set_index("date").sort_index()
+            if g.empty:
+                continue
+            g = g[~g.index.duplicated()]
+            axes[0, j].plot(g.index, g["utilization"].rolling(30, min_periods=20).mean(), color=CHAIN_COLOR[chain], linewidth=1.2, label=chain)
+            axes[1, j].plot(g.index, g["borrow_apy"].rolling(30, min_periods=20).mean(), color=CHAIN_COLOR[chain], linewidth=1.2, label=chain)
+        axes[0, j].set_title(a)
+        axes[1, j].xaxis.set_major_locator(mdates.YearLocator())
+        axes[1, j].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    axes[0, 0].set_ylabel("Utilization")
+    axes[1, 0].set_ylabel("Borrow APY")
+    axes[0, 0].yaxis.set_major_formatter(percent)
+    axes[1, 0].yaxis.set_major_formatter(percent)
+    axes[0, 0].set_ylim(0, 1.02)
+    axes[1, 0].set_ylim(0, None)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper right", bbox_to_anchor=(0.99, 0.94), ncols=len(l), frameon=False, fontsize=9)
+    _title(fig, "Utilization and borrow APY for USDC, USDT, WETH and WBTC on the largest v3 chains",
+           "30-day moving average of daily values, Core markets. USDT includes USDT0. A missing line means the asset is not listed on that chain.")
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.84, bottom=0.09, wspace=0.08, hspace=0.18)
+    _finish(fig, "o3_utilization_borrow_apy_major_assets.png", note="Sources: The Graph (Ethereum, Arbitrum, Base, Monad), Aave API and DefiLlama (Plasma).")
+
+
+def overview_top_pools(rank, start, end):
+    top = rank.head(15)
+    labels = top["asset"] + "  |  " + top["chain"] + "  |  " + top["version"]
+    s = pd.Series(top["est_revenue_usd"].values, index=labels)
+    fig, ax = plt.subplots(figsize=(10.5, 6.4))
+    _hbar(ax, s, lambda k, x: f"${x / 1e6:,.2f}M")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v / 1e6:,.0f}M"))
+    _title(fig, "Top 15 pools by estimated revenue (asset x chain x version)",
+           f"ESTIMATE: borrowed x average borrow rate x today's reserve factor, {start:%d %b %Y} to {end:%d %b %Y}.")
+    fig.subplots_adjust(left=0.27, right=0.98, top=0.86, bottom=0.09)
+    _finish(fig, "o4_top15_pools_est_revenue.png",
+            note="Excludes flash loan fees, liquidation fees, GHO interest and V4 risk premiums. Sources: The Graph, Aave APIs, DefiLlama.")
+
+
+def make_overview(panel, chain_panel, events, rank, start, end):
+    chart_a(chain_panel, events, name="o1_supplied_borrowed_by_chain_pool_panel.png",
+            subtitle="Sum of the pool panel (v2, v3, v4), USD at 00:00 UTC each day. Same scale on both panels.",
+            note="Sources: The Graph, Aave APIs, DefiLlama. USD amounts for some pools use DefiLlama prices (see data dictionary).")
+    shares = overview_revenue_shares(panel, start, end)
+    overview_util_rates(panel)
+    overview_top_pools(rank, start, end)
+    return shares

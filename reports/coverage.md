@@ -235,3 +235,21 @@ Remaining gaps after adding The Graph:
 2. **Subgraph field choice.** `totalATokenSupply` matches Aave's API for total supplied. `totalLiquidity` does not (it gave utilization above 100%) and is not used.
 3. **Subgraph oracle price is zero** for WBTC on Ethereum and every reserve on Monad. USD values for those use the price implied by DefiLlama (USD value / quantity), labeled in `price_source`.
 4. **Subgraph rates are readings at 00:00 UTC, not daily averages.** At high utilization they can be far above what borrowers paid over the day (USDC on Ethereum read 89% on 12 Dec 2024). The subgraph also stores the borrow index, which would give the exact average rate per day. That is the better input for the Phase 3 revenue estimate.
+
+## Addendum: optional series, coverage check only (2026-11-15)
+
+Tested with real requests. Nothing below is built into the pipeline.
+
+| Series | Source tested | What it gives | Earliest | Latest | Frequency | Key | Cost | Notes |
+|---|---|---|---|---|---|---|---|---|
+| GHO supply | DefiLlama `stablecoins.llama.fi/stablecoin/118` | Circulating GHO, total and per chain (10 chains) | 2023-07-15 | 2026-11-15 | Daily | No | Free | $263.9M circulating |
+| GHO borrow rate | Aave v3 Ethereum subgraph, GHO reserve | Borrow rate history and GHO debt. Reserve factor is 100% | 2023-07-15 | 2026-11-15 | Event level | Yes | Free tier | Rate moved from 1.5% at launch to 4.5% now. The dedicated GHO subgraph (discount and facilitator data) fails with an indexing error. GHO is already a row in the pool panel |
+| Flash loan volume and fees | Aave subgraphs: `flashLoans` entity and `lifetimeFlashLoans`, `lifetimeFlashLoanPremium`, `lifetimeFlashLoanProtocolPremium` per reserve | Every flash loan with amount and fee split; cumulative totals per reserve that can be differenced daily | 2023-01-27 (Ethereum v3) | 2026-11-15 | Event level | Yes | Free tier | Same query pattern as the pool panel. Only on chains with a working subgraph |
+| Liquidations | Aave subgraphs: `liquidationCalls` entity and `lifetimeLiquidated` per reserve | Every liquidation with collateral, debt, amounts and USD prices | 2023-01-30 (Ethereum v3) | 2026-11-15 | Event level | Yes | Free tier | As above |
+| Fee type split (interest vs flash loan vs liquidation) | DefiLlama fees API | The API says a label breakdown exists (`hasLabelBreakdown: true`) but no free endpoint returned it | not available | | | | Probably paid | Rebuild from the subgraph series above instead |
+| Safety Module staked | DefiLlama `protocol/aave`, `staking` series | Total USD staked (stkAAVE and related) | 2020-12-03 | 2026-11-15 | Daily | No | Free | $257M. No per-token split in the response |
+| Umbrella staked | DefiLlama yields `chart/{pool}` for the four Umbrella pools | Staked USD and APY for USDT, USDC, WETH, GHO on Ethereum | 2026-05-17 | 2026-11-15 | Daily, about 23:00 UTC | No | Free | $136M across the four. History starts later than Umbrella's launch, so early months are missing from this source |
+| Buyback dates and amounts | DefiLlama fees, `dailyHoldersRevenue` | USD of AAVE bought per day | 2025-04-09 | 2026-04-19 | Daily | No | Free | 350 days with buybacks, $46.4M in total. Already in `protocol_chain_daily.csv` as `holders_revenue_usd`. Dates match the governance forum |
+| ETH staking yield | DefiLlama yields `chart/747c1d2a-c668-4682-b9f9-296708a3dd90` (Lido stETH) | stETH APY | 2022-05-03 | 2026-11-15 | Daily, about 23:00 UTC | No | Free | 2.26% now. Nothing before May 2022 from this source |
+| Tokenized stock markets on Base | Aave v4 API, hub "Coinbase Stocks" on Base | Supplied, borrowed and rates for AAPLc, AMZNc, GOOGLc, METAc, MSFTc, NVDAc, TSLAc, SPCXc and USDC | 2026-10-25 (DefiLlama first V4 Base data) | 2026-11-15 | Daily | No | Free | $25.5M supplied; only USDC is borrowed ($7.4M). Already in the pool panel as `Hub: Coinbase Stocks` |
+| Native Bitcoin collateral | Aave v3 and v4 reserve lists | None found | | | | | | Every BTC reserve is a wrapped or tokenized form: WBTC ($2.5B), cbBTC ($1.6B), LBTC, tBTC, BTC.b, kBTC, BTCB, FBTC and smaller ones. They are grouped as `BTC` in the panel |

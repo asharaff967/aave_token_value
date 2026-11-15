@@ -12,9 +12,9 @@ from dotenv import load_dotenv
 
 from ..config import DAY, RAW, ROOT
 
-FIELDS = ("timestamp variableBorrowRate liquidityRate totalATokenSupply availableLiquidity "
-          "totalCurrentVariableDebt totalPrincipalStableDebt utilizationRate priceInUsd")
-BATCH = 100  # days per query
+FIELDS = ("timestamp variableBorrowRate liquidityRate totalATokenSupply totalCurrentVariableDebt "
+          "totalPrincipalStableDebt priceInUsd variableBorrowIndex liquidityIndex lifetimeReserveFactorAccrued")
+BATCH = 300  # days per query
 
 
 def _query(subgraph_id: str, name: str, query: str, refresh: bool, retries: int = 5):
@@ -63,6 +63,19 @@ def reserve_info(subgraph_id: str, tag: str, token: str, refresh: bool = False) 
     return rs[0]
 
 
+def list_reserves(subgraph_id: str, tag: str, refresh: bool = False) -> list[dict]:
+    """Every reserve in a subgraph with its current settings and first history timestamp."""
+    q = "{ reserves(first:1000){ id symbol decimals underlyingAsset reserveFactor isFrozen isActive } }"
+    reserves = _query(subgraph_id, f"{tag}/_reserves", q, refresh)["data"]["reserves"]
+    # First history item per reserve, as top-level aliases (a nested lookup times out on large subgraphs).
+    parts = ['r%d: reserveParamsHistoryItems(first:1,orderBy:timestamp,orderDirection:asc,where:{reserve:"%s"}){timestamp}'
+             % (i, r["id"]) for i, r in enumerate(reserves)]
+    first = _query(subgraph_id, f"{tag}/_first_seen", "{" + " ".join(parts) + "}", refresh)["data"]
+    for i, r in enumerate(reserves):
+        r["paramsHistory"] = first.get(f"r{i}") or []
+    return reserves
+
+
 def reserve_daily_state(subgraph_id: str, tag: str, reserve_id: str, token: str,
                         start_ts: int, end_ts: int, refresh: bool = False) -> dict[int, dict]:
     """State of one reserve at each 00:00 UTC cutoff in [start_ts, end_ts].
@@ -81,7 +94,7 @@ def reserve_daily_state(subgraph_id: str, tag: str, reserve_id: str, token: str,
             for t in days]
         # A full batch is immutable history. The last, partial batch is named by
         # its end day so a later run fetches the new days.
-        name = f"{tag}_{token.lower()}_{days[0]}_{days[-1]}"
+        name = f"{tag}/{reserve_id}_{days[0]}_{days[-1]}"
         data = _query(subgraph_id, name, "{" + " ".join(parts) + "}", refresh)["data"]
         for t in days:
             items = data.get(f"d{t}") or []
