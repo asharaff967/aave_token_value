@@ -8,12 +8,10 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime, timezone
-from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw"
+from .config import RAW
 
 _last_call: dict[str, float] = {}
 

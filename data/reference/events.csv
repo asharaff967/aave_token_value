@@ -1,0 +1,5 @@
+date,event,source
+2025-04-09,AAVE buyback program starts (first buybacks on secondary markets),"Aave governance forum, [ARFC] Aavenomics implementation: Part one, post 37 by MarcZeller dated 2025-04-09: 'the first buybacks on secondary markets happening today'. https://governance.aave.com/t/arfc-aavenomics-implementation-part-one/21248/37"
+2025-10-07,Aave TVL peak ($45.81B),"Computed: maximum of the DefiLlama api.llama.fi/protocol/aave daily TVL series (data/raw/defillama/protocol_aave.json)"
+2026-04-18,rsETH bridge exploit (Kelp LayerZero route); Aave freezes rsETH markets,"Aave governance forum, 'rsETH incident - 2026-04-18' by LlamaRisk, posted 2026-04-18: Guardian freezes began 18:52 UTC. https://governance.aave.com/t/24481"
+2026-04-19,AAVE buybacks paused,"Aave governance forum, [ARFC] Pause AAVE Buybacks by TokenLogic, 2026-04-22: 'AAVE buybacks are paused effective April 19, 2026'. https://governance.aave.com/t/arfc-pause-aave-buybacks/24686"

@@ -228,3 +228,10 @@ Remaining gaps after adding The Graph:
 | Ink, Soneium | Rates missing before 2025-11-16; Ink also has no size history | $58M, under $0.1M |
 | Mantle, MegaETH | None: launched in 2026, inside the Aave API window | |
 | Horizon | Rates from the Aave API only (launched about 2025-11) | $82M borrowed |
+
+## Addendum: findings from the Phase 2 pull (2026-11-15)
+
+1. **DefiLlama per-token figures are unusable on Plasma.** Its Plasma USDT0 "TVL" is negative (about −$371M), so supplied cannot be computed as TVL + borrowed for that token, and Plasma's chain-level supplied is understated ($1.01B vs $1.40B from Aave's API). Borrowed matches Aave's API. For Plasma pools, supplied is derived from rates and labeled in `size_source`.
+2. **Subgraph field choice.** `totalATokenSupply` matches Aave's API for total supplied. `totalLiquidity` does not (it gave utilization above 100%) and is not used.
+3. **Subgraph oracle price is zero** for WBTC on Ethereum and every reserve on Monad. USD values for those use the price implied by DefiLlama (USD value / quantity), labeled in `price_source`.
+4. **Subgraph rates are readings at 00:00 UTC, not daily averages.** At high utilization they can be far above what borrowers paid over the day (USDC on Ethereum read 89% on 12 Dec 2024). The subgraph also stores the borrow index, which would give the exact average rate per day. That is the better input for the Phase 3 revenue estimate.
