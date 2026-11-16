@@ -205,7 +205,7 @@ def overview_revenue_shares(panel, start, end):
         ax.xaxis.set_major_formatter(percent)
         ax.set_title(t)
     _title(fig, "Share of estimated Aave revenue by chain and by asset group",
-           f"ESTIMATE: borrowed x average borrow rate x today's reserve factor, {start:%d %b %Y} to {end:%d %b %Y}. "
+           f"ESTIMATE: borrowed x average borrow rate x reserve factor, {start:%d %b %Y} to {end:%d %b %Y}. "
            f"Total ${by_group.sum() / 1e6:,.1f}M.")
     fig.subplots_adjust(left=0.1, right=0.98, top=0.82, bottom=0.1, wspace=0.32)
     _finish(fig, "o2_est_revenue_share_chain_asset_group.png",
@@ -251,7 +251,7 @@ def overview_top_pools(rank, start, end):
     _hbar(ax, s, lambda k, x: f"${x / 1e6:,.2f}M")
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v / 1e6:,.0f}M"))
     _title(fig, "Top 15 pools by estimated revenue (asset x chain x version)",
-           f"ESTIMATE: borrowed x average borrow rate x today's reserve factor, {start:%d %b %Y} to {end:%d %b %Y}.")
+           f"ESTIMATE: borrowed x average borrow rate x reserve factor, {start:%d %b %Y} to {end:%d %b %Y}.")
     fig.subplots_adjust(left=0.27, right=0.98, top=0.86, bottom=0.09)
     _finish(fig, "o4_top15_pools_est_revenue.png",
             note="Excludes flash loan fees, liquidation fees, GHO interest and V4 risk premiums. Sources: The Graph, Aave APIs, DefiLlama.")

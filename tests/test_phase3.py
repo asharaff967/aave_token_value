@@ -27,7 +27,8 @@ def test_utilization_equals_borrowed_over_supplied(panel):
     d = panel.dropna(subset=["utilization", "supplied_qty", "borrowed_qty"])
     d = d[d["supplied_qty"] > 0]
     assert ((d["borrowed_qty"] / d["supplied_qty"] - d["utilization"]).abs() < 1e-9).all()
-    u = d.dropna(subset=["supplied_usd", "borrowed_usd"])
+    # In USD the identity is exact only where one price converts both sides (subgraph markets).
+    u = d[d["size_source"] == "thegraph"].dropna(subset=["supplied_usd", "borrowed_usd"])
     u = u[u["supplied_usd"] > 0]
     assert ((u["borrowed_usd"] / u["supplied_usd"] - u["utilization"]).abs() < 1e-6).all()
 

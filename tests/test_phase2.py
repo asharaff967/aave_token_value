@@ -24,7 +24,7 @@ def test_chain_keys_unique(chains):
 
 
 def test_utilization_is_borrowed_over_supplied(pools):
-    d = pools.dropna(subset=["utilization", "supplied_usd", "borrowed_usd"])
+    d = pools[pools["size_source"] == "thegraph"].dropna(subset=["utilization", "supplied_usd", "borrowed_usd"])
     d = d[d["supplied_usd"] > 0]
     assert ((d["borrowed_usd"] / d["supplied_usd"] - d["utilization"]).abs() < 1e-6).all()
 

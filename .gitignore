@@ -7,3 +7,6 @@ __pycache__/
 # raw API responses are large and reproducible; keep the folder, not the contents
 data/raw/*
 !data/raw/.gitkeep
+
+# too large for GitHub; recreated by make build
+data/processed/pool_panel.csv

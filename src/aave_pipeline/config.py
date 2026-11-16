@@ -99,3 +99,24 @@ V4_CHAIN_IDS = [1, 5042, 8453, 43114]
 
 # Not in the pool panel (sizes are in the DefiLlama chain series only):
 # v1 Ethereum, Aave Arc, Aave Aptos, v3 Fantom and Harmony. Together under 0.1% of borrowed.
+
+# First 00:00 UTC cutoff to request per subgraph (the day after its first indexed activity).
+SUBGRAPH_START = {
+    ("Ethereum", "v3", "Core"): "2023-01-28", ("Ethereum", "v3", "Prime (Lido)"): "2024-07-30",
+    ("Ethereum", "v3", "EtherFi"): "2024-09-10", ("Polygon", "v3", "Core"): "2022-03-13",
+    ("Avalanche", "v3", "Core"): "2022-03-13", ("Arbitrum", "v3", "Core"): "2022-03-17",
+    ("OP Mainnet", "v3", "Core"): "2022-03-16", ("Gnosis", "v3", "Core"): "2023-11-08",
+    ("BSC", "v3", "Core"): "2024-01-24", ("Base", "v3", "Core"): "2023-08-23",
+    ("Scroll", "v3", "Core"): "2024-02-10", ("ZKsync Era", "v3", "Core"): "2024-09-21",
+    ("Linea", "v3", "Core"): "2025-02-12", ("Sonic", "v3", "Core"): "2025-03-04",
+    ("X Layer", "v3", "Core"): "2026-03-30", ("Monad", "v3", "Core"): "2026-07-02",
+    ("Ethereum", "v2", "Core"): "2020-12-01", ("Polygon", "v2", "Core"): "2021-04-01",
+    ("Avalanche", "v2", "Core"): "2021-10-05",
+}
+
+# Our chain name -> DefiLlama key for coins.llama.fi/block/{key}/{timestamp}
+LLAMA_BLOCK_CHAIN = {
+    "Ethereum": "ethereum", "Polygon": "polygon", "Avalanche": "avax", "Arbitrum": "arbitrum",
+    "OP Mainnet": "optimism", "Gnosis": "xdai", "BSC": "bsc", "Base": "base", "Scroll": "scroll",
+    "ZKsync Era": "era", "Linea": "linea", "Sonic": "sonic", "X Layer": "xlayer", "Monad": "monad",
+}

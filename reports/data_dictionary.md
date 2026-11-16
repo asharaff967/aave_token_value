@@ -6,7 +6,7 @@ All files are in `data/processed/`. All dates are UTC. One observation per day.
 
 | Kind of value | What a row dated D means |
 |---|---|
-| Stock (supplied, borrowed, utilization, price, `*_spot` rates, TVL) | State at D 00:00:00 UTC |
+| Stock (supplied, borrowed, utilization, price, `*_spot` rates, TVL) | State at D 00:00:00 UTC. Subgraph data is read at the block nearest that time (within about 30 seconds) |
 | Flow or average (average rates, APYs, `est_revenue_usd`, `rf_accrued_usd`, DefiLlama fees and revenue) | The UTC day starting at D 00:00. It is only observable from D+1 00:00, so the latest date has stocks but no flows. |
 
 For Phase 4: a feature for a week ending Sunday 00:00 may use stocks dated up to that Sunday and flows dated up to the Saturday before.
@@ -20,7 +20,7 @@ Long format. Key: `date, chain, version, market, asset`. One row per reserve per
 | `date` | Observation date | UTC date | |
 | `chain` | Chain name, using DefiLlama's fee-table spelling (`BSC`, `OP Mainnet`, `ZKsync Era`, `Gnosis`, `X Layer`) | text | |
 | `version` | Aave version: `v2`, `v3`, `v4` | text | |
-| `market` | v2 and v3: the market the reserve belongs to (`Core`, `Prime (Lido)`, `EtherFi`, `Horizon`). v4: the hub, written `Hub: <name>` | text | |
+| `market` | v2 and v3: the market the reserve belongs to (`Core`, `Prime (Lido)`, `EtherFi`, `Horizon`, and `AMM` on Ethereum v2). v4: the hub, written `Hub: <name>` | text | |
 | `asset` | Token symbol as reported on-chain. If two reserves in one market share a symbol, the smaller one carries the first characters of its token address in brackets | text | |
 | `asset_group` | `stables`, `ETH`, `BTC` or `other`, assigned from the symbol. Mapping listed in `data/reference/asset_groups.csv` | text | Rule in `transform/pools.py` |
 | `token_address` | Address of the underlying token | hex | Subgraph or Aave API |
@@ -35,14 +35,14 @@ Long format. Key: `date, chain, version, market, asset`. One row per reserve per
 | `borrow_apr` | Average variable borrow rate over the day, uncompounded | fraction per year | Subgraph: `ln` of growth of the variable borrow index over the day × 365. API markets and V4: `ln(1 + API average APY)`. For V4 this is the hub base rate and excludes user risk premiums |
 | `borrow_apr_spot` | Variable borrow rate in force at D 00:00 | fraction per year | Subgraph only |
 | `supply_apr_spot` | Supply rate in force at D 00:00 | fraction per year | Subgraph only |
-| `reserve_factor` | Share of borrow interest kept by the protocol. **Today's value on every date**; history is not in the panel. V4: the hub asset's `liquidityFee` | fraction | Subgraph, Aave v3 API, Aave v4 API |
+| `reserve_factor` | Share of borrow interest kept by the protocol. Markets read from The Graph: the value in force on that date. Markets read from the Aave v3 API, and V4 (the hub asset's `liquidityFee`): **today's value on every date** | fraction | Subgraph, Aave v3 API, Aave v4 API |
 | `est_revenue_usd` | **ESTIMATE.** `borrowed_usd × borrow_apr / 365 × reserve_factor`. Excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums. For v2 the variable rate is applied to all debt, including stable-rate debt. GHO has no supply side, so its interest is all protocol revenue and it appears here only if its reserve factor is reported as 100% | USD per day | Computed |
-| `rf_accrued_usd` | Protocol's share of interest as recorded on-chain: change in the subgraph's `lifetimeReserveFactorAccrued` over the day × `price_usd`. A check on the estimate, not part of the specification | USD per day | Subgraph only |
+| `rf_accrued_usd` | Tokens minted to the Aave treasury for this reserve over the day, as recorded by the subgraph (change in `lifetimeReserveFactorAccrued` × `price_usd`). It covers the reserve factor share of interest and also other treasury mints, so it is lumpy: single days of several $M occur. Shown as a rough check on the estimate, not as revenue | USD per day | Subgraph only |
 | `price_usd` | Token price used for USD conversion | USD | See `price_source` |
 | `state_age_hours` | Hours between the last on-chain update of the reserve and the 00:00 cutoff | hours | Subgraph only |
 | `size_source` | `thegraph`, `defillama`, `defillama_borrowed+derived_supplied`, `aave_v4_api` | text | |
 | `rate_source` | `thegraph_index_daily_avg`, `aave_api_daily_avg`, `aave_v4_api_daily_avg` | text | |
-| `price_source` | `aave_oracle_via_thegraph`, `defillama_implied` (DefiLlama USD value ÷ quantity for that chain, token and day), `aave_v4_api` | text | |
+| `price_source` | In order of preference for subgraph markets: `defillama_coins_by_address` (DefiLlama coins API, stamped within about 40 minutes of 00:00), `defillama_implied` (DefiLlama USD value ÷ quantity for that chain, symbol and day), `aave_oracle_via_thegraph` (oracle price stored in the subgraph; last because it was found stale on some dates). `aave_v4_api` for V4 | text | |
 
 Coverage by source:
 

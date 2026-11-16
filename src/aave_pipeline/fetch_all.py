@@ -3,23 +3,16 @@
     make fetch            (or: PYTHONPATH=src python -m aave_pipeline.fetch_all [--refresh])
 """
 import argparse
+import calendar
 import time
-from concurrent.futures import ThreadPoolExecutor
 
-from .config import (ALL_SUBGRAPHS, API_ONLY_MARKETS, DAY, LLAMA_FEE_SLUGS, LLAMA_VERSION_SLUGS, V4_CHAIN_IDS)
-from .fetch import aave_api, coinbase, defillama, thegraph
+from .config import (ALL_SUBGRAPHS, API_ONLY_MARKETS, DAY, LLAMA_BLOCK_CHAIN, LLAMA_FEE_SLUGS, LLAMA_VERSION_SLUGS,
+                     SUBGRAPH_START, V4_CHAIN_IDS)
+from .fetch import aave_api, blocks, coinbase, defillama, thegraph
 
 
 def tag_of(chain, version, market):
     return f"{chain}_{version}_{market}".lower().replace(" ", "").replace("(", "").replace(")", "")
-
-
-def _pull_reserve(args):
-    sub_id, tag, r, today, refresh = args
-    if not r["paramsHistory"]:
-        return 0
-    start = (int(r["paramsHistory"][0]["timestamp"]) // DAY + 1) * DAY
-    return len(thegraph.reserve_daily_state(sub_id, tag, r["id"], r["underlyingAsset"], start, today, refresh))
 
 
 def main(refresh: bool = False):
@@ -55,13 +48,30 @@ def main(refresh: bool = False):
         aave_api.v4_hub_asset_history(a["id"], refresh)
     print(f"  {len(hubs)} hub assets")
 
-    print("The Graph: daily state of every reserve")
-    for (chain, version, market), sub_id in ALL_SUBGRAPHS.items():
-        tag = tag_of(chain, version, market)
-        reserves = thegraph.list_reserves(sub_id, tag, refresh)
-        with ThreadPoolExecutor(4) as ex:
-            n = sum(ex.map(_pull_reserve, [(sub_id, tag, r, today, refresh) for r in reserves]))
-        print(f"  {chain} {version} {market}: {len(reserves)} reserves, {n:,} reserve-days")
+    print("Per chain: block number at each daily cutoff (DefiLlama), then every reserve at each cutoff (The Graph)")
+    starts = {k: int(calendar.timegm(time.strptime(v, "%Y-%m-%d"))) for k, v in SUBGRAPH_START.items()}
+    for chain, key in LLAMA_BLOCK_CHAIN.items():
+        first = min(ts for (c, _, _), ts in starts.items() if c == chain)
+        found = blocks.daily_blocks(chain, key, list(range(first, today + DAY, DAY)), refresh)
+        chain_blocks = {ts: d["height"] for ts, d in found.items()}
+        print(f"  {chain}: blocks for {len(found):,} of {(today - first) // DAY + 1:,} days")
+        for (c, version, market), sub_id in ALL_SUBGRAPHS.items():
+            if c != chain:
+                continue
+            wanted = {ts: b for ts, b in chain_blocks.items() if ts >= starts[(c, version, market)]}
+            try:
+                n = thegraph.reserves_at_cutoffs(sub_id, tag_of(c, version, market), wanted, refresh)
+                print(f"  {chain} {version} {market}: {n:,} of {len(wanted):,} days cached")
+            except RuntimeError as e:
+                print(f"  FAILED {chain} {version} {market}: {str(e)[:200]}")
+        # Address-based daily prices for tokens the subgraph cannot price.
+        need: dict[str, int] = {}
+        for (c, version, market) in ALL_SUBGRAPHS:
+            if c == chain:
+                for addr, ts in thegraph.reserves_needing_prices(tag_of(c, version, market), version).items():
+                    need[addr] = min(need.get(addr, ts), ts)
+        got = sum(1 for addr, ts in need.items() if defillama.coin_chart(f"{key}:{addr}", ts - DAY, today + DAY, refresh))
+        print(f"  {chain}: DefiLlama prices found for {got} of {len(need)} tokens without a usable oracle price")
     print("Done.")
 
 

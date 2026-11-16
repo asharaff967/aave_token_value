@@ -88,9 +88,9 @@ def meeting_summary(by_version, by_chain, panel, px, events, chart_data, log):
     L += ["## 3. Pulled pools ranked by estimated revenue, latest 30 days", "",
           f"**This is an estimate, not reported revenue.** Window: {win['date'].min():%d %b %Y} to {end_p:%d %b %Y}. "
           "Each day: borrowed at 00:00 UTC × average borrow rate over that day (APR) ÷ 365 × reserve factor, summed over the window. "
-          "It uses today's reserve factor for every day. "
+          "The reserve factor is the one in force each day (today's value for Plasma). "
           "It excludes flash loan fees, liquidation fees, GHO interest and partner fees. "
-          "The treasury accrual column is the protocol's share of interest as recorded on-chain by the subgraph, shown as a check on the estimate.", "",
+          "The treasury accrual column is what the subgraph records as minted to the Aave treasury for that pool. It includes items other than interest and is lumpy, so treat it as a rough check on the estimate.", "",
           "| Rank | Chain | Version | Market | Asset | Est. revenue 30d | Treasury accrual 30d (subgraph) | Avg borrowed | Avg borrow APY | Avg utilization | Reserve factor | Days |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in g.iterrows():
@@ -145,11 +145,15 @@ def _md_table(df, fmt):
 def pool_ranking(panel, start, end):
     """Estimated revenue by asset x chain x version (summed over markets) for a window."""
     w = panel[(panel["date"] >= start) & (panel["date"] <= end)]
-    g = w.groupby(["asset", "chain", "version"]).agg(
-        est_revenue_usd=("est_revenue_usd", "sum"), rf_accrued_usd=("rf_accrued_usd", lambda x: x.sum(min_count=1)),
-        avg_borrowed_usd=("borrowed_usd", "mean"), days=("est_revenue_usd", "count"),
-        asset_group=("asset_group", "first"), markets=("market", lambda x: ", ".join(sorted(set(x))))).reset_index()
-    return g.sort_values("est_revenue_usd", ascending=False).reset_index(drop=True)
+    key = ["asset", "chain", "version"]
+    # Sum markets within each day first, so averages and day counts are per pool, not per market row.
+    daily = w.groupby(key + ["date"]).agg(est=("est_revenue_usd", lambda x: x.sum(min_count=1)),
+                                          acc=("rf_accrued_usd", lambda x: x.sum(min_count=1)),
+                                          bor=("borrowed_usd", lambda x: x.sum(min_count=1))).reset_index()
+    g = daily.groupby(key).agg(est_revenue_usd=("est", "sum"), rf_accrued_usd=("acc", lambda x: x.sum(min_count=1)),
+                               avg_borrowed_usd=("bor", "mean"), days=("est", "count")).reset_index()
+    meta = w.groupby(key).agg(asset_group=("asset_group", "first"), markets=("market", lambda x: ", ".join(sorted(set(x))))).reset_index()
+    return g.merge(meta, on=key).sort_values("est_revenue_usd", ascending=False).reset_index(drop=True)
 
 
 def overview(panel, chain_panel, by_version, shares, rank365, rank30, gap, start, end):
@@ -160,14 +164,14 @@ def overview(panel, chain_panel, by_version, shares, rank365, rank30, gap, start
          f"{panel['chain'].nunique()} chains, versions {', '.join(sorted(panel['version'].unique()))}, "
          f"{panel['date'].min():%Y-%m-%d} to {panel['date'].max():%Y-%m-%d}. Daily at 00:00 UTC. "
          "Column definitions are in `data_dictionary.md`, gaps in `data_quality.md`.", "",
-         "**Every revenue figure below marked \"estimated\" is borrowed × average borrow rate × today's reserve factor.** "
+         "**Every revenue figure below marked \"estimated\" is borrowed × average borrow rate × reserve factor.** "
          "It excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums, "
-         "and uses today's reserve factor on every date.", "",
+         "The reserve factor is the one in force each day for markets read from The Graph, and today's value for the rest.", "",
          "## 1. Top 15 pools by estimated revenue (asset × chain × version)", "",
          "![o4](charts/o4_top15_pools_est_revenue.png)", "",
          f"Window: {start:%d %b %Y} to {end:%d %b %Y}. Markets on the same chain and version are summed. "
-         "\"Treasury accrual\" is the protocol's share of interest as recorded on-chain by the subgraph over the same window; "
-         "it is only available for pools read from The Graph.", ""]
+         "\"Treasury accrual\" is what the subgraph records as minted to the Aave treasury for that pool over the same window. "
+         "It includes items other than interest and is lumpy, so it is a rough check only. It exists only for pools read from The Graph.", ""]
     r = rank365.head(15).copy()
     r.insert(0, "rank", range(1, len(r) + 1))
     r30 = rank30.set_index(["asset", "chain", "version"])["est_revenue_usd"]
