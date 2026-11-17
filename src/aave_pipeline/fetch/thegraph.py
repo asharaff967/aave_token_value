@@ -40,7 +40,7 @@ def _query(subgraph_id: str, name: str, query: str, refresh: bool, retries: int 
             payload = r.json()
             if payload.get("errors"):
                 err = str(payload["errors"])[:300]
-                if "startBlock" in err:
+                if "startBlock" in err or "missing block" in err:
                     break  # asking before the subgraph began: not transient
                 time.sleep(2 ** attempt)
                 continue
@@ -93,11 +93,17 @@ def reserves_at_cutoffs(subgraph_id: str, tag: str, blocks: dict[int, int], refr
                 done += len(todo)
                 break
             except RuntimeError as e:
-                # The subgraph only has data from its start block; drop earlier cutoffs and retry.
+                # The subgraph (or the indexer serving it) has no data before some block:
+                # drop the cutoffs at or before that block and retry the rest.
                 m = re.search(r"startBlock` of manifest (\d+)", str(e))
-                if not m:
-                    raise
-                todo = [t for t in todo if blocks[t] >= int(m.group(1))]
+                if m:
+                    todo = [t for t in todo if blocks[t] >= int(m.group(1))]
+                    continue
+                m = re.search(r"missing block: (\d+)", str(e))
+                if m:
+                    todo = [t for t in todo if blocks[t] > int(m.group(1))]
+                    continue
+                raise
     return done
 
 

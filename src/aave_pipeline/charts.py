@@ -235,7 +235,12 @@ def overview_util_rates(panel):
     axes[1, 0].yaxis.set_major_formatter(percent)
     axes[0, 0].set_ylim(0, 1.02)
     axes[1, 0].set_ylim(0, None)
-    h, l = axes[0, 0].get_legend_handles_labels()
+    seen = {}
+    for ax in axes[0]:
+        for h_, l_ in zip(*ax.get_legend_handles_labels()):
+            seen.setdefault(l_, h_)
+    l = [c for c in FOCUS_CHAINS if c in seen]
+    h = [seen[c] for c in l]
     fig.legend(h, l, loc="upper right", bbox_to_anchor=(0.99, 0.94), ncols=len(l), frameon=False, fontsize=9)
     _title(fig, "Utilization and borrow APY for USDC, USDT, WETH and WBTC on the largest v3 chains",
            "30-day moving average of daily values, Core markets. USDT includes USDT0. A missing line means the asset is not listed on that chain.")
@@ -249,6 +254,8 @@ def overview_top_pools(rank, start, end):
     s = pd.Series(top["est_revenue_usd"].values, index=labels)
     fig, ax = plt.subplots(figsize=(10.5, 6.4))
     _hbar(ax, s, lambda k, x: f"${x / 1e6:,.2f}M")
+    from matplotlib.ticker import MaxNLocator
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v / 1e6:,.0f}M"))
     _title(fig, "Top 15 pools by estimated revenue (asset x chain x version)",
            f"ESTIMATE: borrowed x average borrow rate x reserve factor, {start:%d %b %Y} to {end:%d %b %Y}.")

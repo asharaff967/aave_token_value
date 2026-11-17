@@ -37,7 +37,8 @@ def defillama_gap(panel, by_version, date):
     ll = by_version[by_version["date"] == date].copy()
     ll["version"] = ll["version"].replace({"v3-horizon": "v3"})
     ll = ll.groupby("version")[["supplied_usd", "borrowed_usd"]].sum()
-    g = p.join(ll, lsuffix="_p", rsuffix="_l", how="left").reset_index()
+    g = p.join(ll.add_suffix("_l"), how="left").add_suffix("").reset_index()
+    g.columns = [c if c.endswith("_l") or c == "version" else c + "_p" for c in g.columns]
     out = pd.DataFrame({"date": date, "version": g["version"],
                         "panel_supplied": g["supplied_usd_p"], "defillama_supplied": g["supplied_usd_l"],
                         "supplied_gap": g["supplied_usd_p"] / g["supplied_usd_l"] - 1,
@@ -76,7 +77,11 @@ def main():
     rank365 = report.pool_ranking(panel, start, end)
     rank30 = report.pool_ranking(panel, end - pd.Timedelta(days=29), end)
     rank365.to_csv(PROCESSED / "pool_revenue_ranking.csv", index=False, float_format="%.10g")
-    gap_date = panel["date"].max() - pd.Timedelta(days=1)
+    # Latest date on which every version is present in both the panel and DefiLlama.
+    common = set(by_version.loc[by_version["borrowed_usd"].notna(), "date"])
+    for v in panel["version"].unique():
+        common &= set(panel.loc[panel["version"] == v, "date"])
+    gap_date = max(common)
     gap = defillama_gap(panel, by_version, gap_date)
     gap.to_csv(PROCESSED / "panel_vs_defillama.csv", index=False)
     shares = charts.make_overview(panel, chain_panel, events, rank365, start, end)

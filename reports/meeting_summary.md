@@ -8,7 +8,7 @@ Built from cached raw data pulled on 2026-11-15 UTC. All series are daily at 00:
 |---|---|---|---|---|---|---|---|---|
 | DefiLlama `protocol/{slug}` | TVL and borrowed per chain and version; supplied = TVL + borrowed | v2 2020-12-03, v3 2022-03-14, v4 2026-03-30 | 2026-11-15 | Daily, 00:00 UTC | USD | No | Free | Scroll missing 2 days in March 2024. Ink is not tracked. Plasma supplied is understated. |
 | DefiLlama `summary/fees/{slug}` | Fees and revenue per chain and version | 2020-12-04 | 2026-11-14 | Daily, UTC day | USD | No | Free | None found. No per-asset breakdown. |
-| The Graph, Aave v3 subgraphs | Per-pool supplied, borrowed, utilization, borrow and supply rate on Ethereum, Arbitrum, Base, Monad | Arbitrum 2022-03-17, Ethereum 2023-01-28, Base 2023-08-23, Monad 2026-07-02 | 2026-11-15 | State at 00:00 UTC | Token units, on-chain rates | Yes | Free tier | No subgraph for Plasma. Oracle price is zero for Ethereum WBTC and all Monad reserves, so USD there uses DefiLlama prices. |
+| The Graph, Aave v3 subgraphs | Per-pool supplied, borrowed, utilization, borrow and supply rate on Ethereum, Arbitrum, Base, Monad | Arbitrum 2022-03-17, Ethereum 2023-01-28, Base 2023-08-23, Monad 2026-07-02 | 2026-11-15 | Sizes at 00:00 UTC; rates averaged over each UTC day | Token units, on-chain rates | Yes | Free tier | No subgraph for Plasma. Oracle price is zero for Ethereum WBTC and all Monad reserves, so USD there uses DefiLlama prices. |
 | Aave v3 API | Current reserve factors; Plasma borrow and supply APY | 2025-11-16 (rates) | 2026-11-15 | Daily average | Fractions | No | Free | Rates only go back 365 days. No reserve factor history. |
 | Coinbase Exchange candles | AAVE, BTC, ETH price at 00:00 UTC (daily open) | BTC, ETH 2020-01-01; AAVE 2020-12-16 | 2026-11-15 | Daily | USD | No | Free | None found |
 | DefiLlama coins | AAVE price before the Coinbase listing | 2020-10-05 | 2020-12-15 | Daily, within ~36 min of 00:00 | USD | No | Free | 71 days, flagged in `aave_source` |
@@ -33,7 +33,7 @@ From 15 Nov 2025 to 14 Nov 2026, Ethereum produced 82.5% of DefiLlama revenue ($
 
 ![c](charts/c_usdc_ethereum_utilization_apy.png)
 
-In the 30 days before the rsETH exploit, utilization averaged 79.2% and borrow APY 3.5%; in the 30 days after, 95.7% and 9.5%. The highest daily reading in the sample is 89.1% on 12 Dec 2024. These are readings at 00:00 UTC, not daily averages.
+In the 30 days before the rsETH exploit, utilization averaged 79.2% and borrow APY 3.4%; in the 30 days after, 95.7% and 6.6%. The highest daily average in the sample is 25.6% on 09 Dec 2024.
 
 ### d. AAVE price against total borrowed, indexed
 
@@ -43,29 +43,29 @@ With both set to 100 on 05 Oct 2020, total borrowed stood at 4,560 and the AAVE 
 
 ## 3. Pulled pools ranked by estimated revenue, latest 30 days
 
-**This is an estimate, not reported revenue.** Window: 17 Oct 2026 to 15 Nov 2026. Each day: borrowed × borrow rate (APR) ÷ 365 × reserve factor, summed over the window. It uses the rate at 00:00 UTC as if it held all day and today's reserve factor for every day. It excludes flash loan fees, liquidation fees, GHO interest and partner fees.
+**This is an estimate, not reported revenue.** Window: 18 Oct 2026 to 16 Nov 2026. Each day: borrowed at 00:00 UTC × average borrow rate over that day (APR) ÷ 365 × reserve factor, summed over the window. The reserve factor is the one in force each day (today's value for Plasma). It excludes flash loan fees, liquidation fees, GHO interest and partner fees. The treasury accrual column is what the subgraph records as minted to the Aave treasury for that pool. It includes items other than interest and is lumpy, so treat it as a rough check on the estimate.
 
-| Rank | Chain | Version | Market | Asset | Est. revenue 30d | Avg borrowed | Avg borrow APY | Avg utilization | Reserve factor | Days |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Ethereum | v3 | Core | USDC | $1,676,926 | $2.35B | 9.34% | 96.2% | 10% | 30 |
-| 2 | Ethereum | v3 | Core | WETH | $967,702 | $3.94B | 2.02% | 81.4% | 15% | 30 |
-| 3 | Ethereum | v3 | Core | USDT | $947,516 | $2.44B | 4.85% | 90.1% | 10% | 30 |
-| 4 | Plasma | v3 | Core | USDT0 | $133,315 | $688.90M | 4.84% | 92.6% | 5% | 30 |
-| 5 | Base | v3 | Core | USDC | $84,259 | $174.78M | 6.05% | 90.9% | 10% | 30 |
-| 6 | Monad | v3 | Core | USDC | $75,697 | $136.71M | 6.79% | 92.3% | 10% | 30 |
-| 7 | Arbitrum | v3 | Core | USDC | $50,538 | $167.39M | 3.74% | 79.6% | 10% | 30 |
-| 8 | Base | v3 | Core | WETH | $43,383 | $174.20M | 2.04% | 80.5% | 15% | 30 |
-| 9 | Arbitrum | v3 | Core | WETH | $29,903 | $124.07M | 1.97% | 56.5% | 15% | 30 |
-| 10 | Monad | v3 | Core | USDT0 | $29,894 | $60.07M | 6.37% | 88.0% | 10% | 30 |
-| 11 | Arbitrum | v3 | Core | USDT | $13,444 | $38.73M | 4.31% | 84.0% | 10% | 30 |
-| 12 | Ethereum | v3 | Core | WBTC | $7,013 | $54.30M | 0.31% | 2.1% | 50% | 30 |
-| 13 | Arbitrum | v3 | Core | WBTC | $2,811 | $9.39M | 0.73% | 4.6% | 50% | 30 |
-| 14 | Monad | v3 | Core | WETH | $867 | $3.59M | 1.97% | 79.6% | 15% | 30 |
-| 15 | Plasma | v3 | Core | WETH | $72 | $0.39M | 0.45% | 16.6% | 50% | 30 |
+| Rank | Chain | Version | Market | Asset | Est. revenue 30d | Treasury accrual 30d (subgraph) | Avg borrowed | Avg borrow APY | Avg utilization | Reserve factor | Days |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Ethereum | v3 | Core | USDT | $992,486 | $1,383,066 | $2.43B | 5.09% | 90.1% | 10% | 30 |
+| 2 | Ethereum | v3 | Core | USDC | $984,835 | $1,181,157 | $2.36B | 5.21% | 96.0% | 10% | 30 |
+| 3 | Ethereum | v3 | Core | WETH | $962,531 | $1,585,539 | $3.91B | 2.02% | 81.5% | 15% | 30 |
+| 4 | Plasma | v3 | Core | USDT0 | $125,021 | n/a | $686.93M | 4.86% | 92.7% | 5% | 28 |
+| 5 | Base | v3 | Core | USDC | $84,638 | n/a | $174.97M | 6.07% | 91.1% | 10% | 30 |
+| 6 | Monad | v3 | Core | USDC | $64,124 | n/a | $133.34M | 6.00% | 92.1% | 10% | 30 |
+| 7 | Arbitrum | v3 | Core | USDC | $53,877 | $194,786 | $167.40M | 4.00% | 80.0% | 10% | 30 |
+| 8 | Base | v3 | Core | WETH | $43,106 | n/a | $172.95M | 2.04% | 80.7% | 15% | 30 |
+| 9 | Arbitrum | v3 | Core | WETH | $29,525 | $145,397 | $122.89M | 1.96% | 56.4% | 15% | 30 |
+| 10 | Monad | v3 | Core | USDT0 | $25,697 | n/a | $59.08M | 5.44% | 87.5% | 10% | 30 |
+| 11 | Arbitrum | v3 | Core | USDT | $13,649 | $56,925 | $38.66M | 4.39% | 84.3% | 10% | 30 |
+| 12 | Ethereum | v3 | Core | WBTC | $6,965 | $32,149 | $53.96M | 0.31% | 2.1% | 50% | 30 |
+| 13 | Arbitrum | v3 | Core | WBTC | $3,264 | $31,828 | $10.90M | 0.73% | 4.5% | 50% | 30 |
+| 14 | Monad | v3 | Core | WETH | $844 | n/a | $3.53M | 1.95% | 79.0% | 15% | 30 |
+| 15 | Plasma | v3 | Core | WETH | $68 | n/a | $0.39M | 0.45% | 16.7% | 50% | 28 |
 
-These 15 pools sum to $4,063,340. DefiLlama revenue for the whole protocol over the 30 days to 14 Nov 2026 is $5.54M, which also covers all other pools and the fee types excluded above.
+These 15 pools sum to $3,390,631. DefiLlama revenue for the whole protocol over the 30 days to 14 Nov 2026 is $5.54M, which also covers all other pools and the fee types excluded above. The ranking across every pool is in `overview.md`.
 
-Requested pools that do not exist on Aave v3: USDT and WBTC on Base, WBTC on Monad, USDC and WBTC on Plasma. USDT on Monad and Plasma is the bridged token USDT0. Plasma WETH supplied and utilization are missing for most days (see `data_quality.md`); its revenue estimate does not depend on them.
+Requested pools that do not exist on Aave v3: USDT and WBTC on Base, WBTC on Monad, USDC and WBTC on Plasma. USDT on Monad and Plasma is the bridged token USDT0.
 
 ## 4. Sanity check against the 14 Nov 2026 snapshot
 

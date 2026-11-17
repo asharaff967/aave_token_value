@@ -23,7 +23,7 @@ This rebuilds every file in `data/processed/`, every chart and every report from
 `data/raw/` is not in git. On a fresh clone, download it first:
 
 ```
-make fetch      # downloads anything not cached yet (about 15 minutes the first time)
+make fetch      # downloads anything not cached yet (a few hours the first time; keep the laptop plugged in and awake)
 make build
 make test
 ```

@@ -36,8 +36,8 @@ Long format. Key: `date, chain, version, market, asset`. One row per reserve per
 | `borrow_apr_spot` | Variable borrow rate in force at D 00:00 | fraction per year | Subgraph only |
 | `supply_apr_spot` | Supply rate in force at D 00:00 | fraction per year | Subgraph only |
 | `reserve_factor` | Share of borrow interest kept by the protocol. Markets read from The Graph: the value in force on that date. Markets read from the Aave v3 API, and V4 (the hub asset's `liquidityFee`): **today's value on every date** | fraction | Subgraph, Aave v3 API, Aave v4 API |
-| `est_revenue_usd` | **ESTIMATE.** `borrowed_usd × borrow_apr / 365 × reserve_factor`. Excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums. For v2 the variable rate is applied to all debt, including stable-rate debt. GHO has no supply side, so its interest is all protocol revenue and it appears here only if its reserve factor is reported as 100% | USD per day | Computed |
-| `rf_accrued_usd` | Tokens minted to the Aave treasury for this reserve over the day, as recorded by the subgraph (change in `lifetimeReserveFactorAccrued` × `price_usd`). It covers the reserve factor share of interest and also other treasury mints, so it is lumpy: single days of several $M occur. Shown as a rough check on the estimate, not as revenue | USD per day | Subgraph only |
+| `est_revenue_usd` | **ESTIMATE.** `borrowed_usd × borrow_apr / 365 × reserve_factor`. Excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums. For v2 the variable rate is applied to all debt, including stable-rate debt. Missing for GHO rows by specification (GHO's sizes and rates are kept) | USD per day | Computed |
+| `rf_accrued_usd` | Tokens minted to the Aave treasury for this reserve over the day, as recorded by the subgraph (change in `lifetimeReserveFactorAccrued` × `price_usd`). It covers the reserve factor share of interest and also other treasury mints, so it is lumpy: single days of several $M occur. Shown as a rough check on the estimate, not as revenue. Missing where the subgraph never records it (Base, Monad) | USD per day | Subgraph only |
 | `price_usd` | Token price used for USD conversion | USD | See `price_source` |
 | `state_age_hours` | Hours between the last on-chain update of the reserve and the 00:00 cutoff | hours | Subgraph only |
 | `size_source` | `thegraph`, `defillama`, `defillama_borrowed+derived_supplied`, `aave_v4_api` | text | |
@@ -48,8 +48,8 @@ Coverage by source:
 
 | Markets | Sizes | Rates | History |
 |---|---|---|---|
-| v3 on Ethereum (Core, Prime, EtherFi), Polygon, Avalanche, Arbitrum, OP Mainnet, Gnosis, BSC, Base, Scroll, ZKsync Era, Linea, Sonic, X Layer, Monad; v2 on Ethereum, Polygon, Avalanche | The Graph | The Graph | From each market's launch |
-| v3 on Plasma, Mantle, Celo, MegaETH, Soneium, and Horizon on Ethereum | DefiLlama | Aave v3 API | Sizes from launch; rates from 2025-11-16 |
+| v3 on Ethereum (Core, Prime, EtherFi), Polygon, Avalanche, Arbitrum, OP Mainnet, Gnosis, BSC, Base, Scroll, ZKsync Era, Linea, Sonic, Monad; v2 on Ethereum, Polygon, Avalanche | The Graph | The Graph | From each market's launch |
+| v3 on Plasma, Mantle, Celo, MegaETH, Soneium, X Layer, and Horizon on Ethereum | DefiLlama | Aave v3 API | Sizes from launch; rates from 2025-11-16 (X Layer, Mantle, MegaETH: from launch) |
 | v3 on Ink | none | Aave v3 API | Rates from 2025-11-16 |
 | v4 (all hubs) | Aave v4 API | Aave v4 API | From 2026-05-19 |
 

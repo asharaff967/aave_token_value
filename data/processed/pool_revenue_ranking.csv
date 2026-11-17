@@ -1,0 +1,424 @@
+asset,chain,version,est_revenue_usd,rf_accrued_usd,avg_borrowed_usd,days,asset_group,markets
+WETH,Ethereum,v3,17175076.04,39536961.78,4951859697,365,ETH,"Core, Prime (Lido)"
+USDT,Ethereum,v3,12870918.54,16634986.37,3089901638,365,stables,Core
+USDC,Ethereum,v3,11501242.74,19223364.36,2539678360,365,stables,"Core, EtherFi, Horizon, Prime (Lido)"
+USDe,Ethereum,v3,3136858.212,9161226.439,363307134.5,365,stables,Core
+USDT0,Plasma,v3,2202945.378,,1027536699,356,stables,Core
+USDe,Plasma,v3,1569726.438,,192444711.9,363,stables,Core
+DAI,Ethereum,v3,1405300.499,1617550.014,113042429,365,stables,Core
+USDC,Base,v3,961964.0949,,201732001,365,stables,Core
+WETH,Arbitrum,v3,902434.7844,1403613.366,254815878.4,365,ETH,Core
+RLUSD,Ethereum,v3,878501.5675,602077.8161,179165751.7,365,stables,"Core, Horizon"
+USDC,Ethereum,v2,669064.4193,668827.2657,7064335.091,365,stables,Core
+USDC,Arbitrum,v3,649998.9311,714126.881,167271597.4,365,stables,Core
+WETH,Base,v3,614616.7,,179469673.4,365,ETH,Core
+WAVAX,Avalanche,v3,466261.9197,535500.8854,64334252.36,365,other,Core
+USDtb,Ethereum,v3,399614.5411,410833.5649,57503512.93,365,stables,Core
+USDC,Avalanche,v3,380690.1399,391473.1305,75100942.93,365,stables,Core
+USDG,Ethereum,v3,370045.4253,372298.407,24517739.33,326,stables,Core
+USDT,Polygon,v3,361983.498,388694.4194,23348693.82,365,stables,Core
+PYUSD,Ethereum,v3,337293.9267,340572.1878,95469807.81,365,stables,"Core, EtherFi"
+USDC,Polygon,v2,264428.1086,0,1510706.791,364,stables,Core
+USDC,Monad,v3,241622.6465,,121976263.1,138,stables,Core
+USDC,Polygon,v3,240012.0535,251866.6786,20475928.8,365,stables,Core
+USDm,MegaETH,v3,212545.4736,,95123007.08,277,stables,Core
+USDG,Ethereum,v4,204702.9113,,57015554.53,180,stables,"Hub: Core, Hub: Global Dollar"
+USDC (0x2791),Polygon,v3,193016.7189,193262.9302,3299804.364,365,stables,Core
+USDT,Arbitrum,v3,189162.7791,205785.0989,49622724.81,365,stables,Core
+USDT,BSC,v3,183198.6889,,49432267.99,365,stables,Core
+USDT,Ethereum,v2,176515.2745,176651.2321,2023186.816,365,stables,Core
+WETH,Plasma,v3,176108.7775,,13270128.47,356,ETH,Core
+DAI,Ethereum,v2,167107.836,167164.3992,2035009.615,365,stables,Core
+WBTC,Ethereum,v3,156512.7922,1606967.939,85345595.55,365,BTC,Core
+WETH,Ethereum,v2,152477.3614,152774.8764,2361224.278,365,ETH,Core
+EURC,Ethereum,v3,152160.7141,155452.7246,36483578.76,365,stables,Core
+DAI,Polygon,v2,149217.1499,0,748020.717,364,stables,Core
+USDt,Avalanche,v3,149054.344,153019.7518,33942655.43,365,stables,Core
+WETH,Linea,v3,136237.4438,,34777894.78,363,ETH,Core
+WETH,Mantle,v3,121237.3724,,37846894.62,269,ETH,Core
+USDT0,Monad,v3,119380.6039,,67038953.02,138,stables,Core
+WETH.e,Avalanche,v3,107432.1998,137799.8718,31236123.66,365,ETH,Core
+WETH,Ethereum,v4,98418.01408,,53339112.08,180,ETH,"Hub: Core, Hub: Prime"
+WBTC,Arbitrum,v3,76768.26823,197618.5904,16741257.83,365,BTC,Core
+wstETH,Ethereum,v3,74141.1165,1215290.396,226713469.1,365,ETH,"Core, Prime (Lido)"
+cbBTC,Base,v3,68865.96552,,14523710.73,365,BTC,Core
+USDC (0xff97),Arbitrum,v3,62849.9806,63700.73744,1017448.509,365,stables,Core
+EURe,Gnosis,v3,62462.05355,,14401319.89,365,stables,Core
+frxUSD,Ethereum,v4,53906.29639,,17437993.29,180,stables,Hub: Core
+DAI,Polygon,v3,53430.94653,53984.31383,2969542.781,365,stables,Core
+USDC,Ethereum,v4,52609.03619,,25876985.46,180,stables,"Hub: Core, Hub: Global Dollar, Hub: Plus, Hub: Prime"
+USDC,BSC,v3,48992.55987,,13132970.57,365,stables,Core
+USDC,OP Mainnet,v3,47425.35855,50460.98872,11872724.11,365,stables,Core
+USDS,Ethereum,v3,46792.35899,45154.69521,4220166.812,365,stables,"Core, Prime (Lido)"
+WETH,OP Mainnet,v3,46498.41191,60326.16518,16475659.91,365,ETH,Core
+USDC,Arc,v4,44542.19421,,76995998.85,62,stables,Hub: Core
+USDt,Ethereum,v4,42077.69762,,17573206.92,180,stables,"Hub: Core, Hub: Global Dollar, Hub: Plus, Hub: Prime"
+USD₮0,X Layer,v3,40942.37426,,19445079.75,229,stables,Core
+DAI,Arbitrum,v3,34984.04529,35578.36929,3043934.055,365,stables,Core
+EURS,Polygon,v3,31871.09031,31422.81362,600492.7155,364,stables,Core
+WBTC,Ethereum,v2,30883.9634,30969.42666,170814.1656,365,BTC,Core
+cbBTC,Ethereum,v3,29193.38524,211335.906,18000973.57,365,BTC,Core
+USDC,Mantle,v3,27267.69051,,10619652.8,269,stables,Core
+WETH,Polygon,v3,26763.40491,55666.47991,9298274.22,365,ETH,Core
+DAI.e,Avalanche,v3,25221.69339,54456.74005,2692257.65,365,stables,Core
+ETH,BSC,v3,25041.803,,10502453.97,365,ETH,Core
+USDe,Monad,v3,24685.93993,,9491200.183,138,stables,Core
+WPOL,Polygon,v3,24016.81117,47191.30902,6847082.367,365,other,Core
+mUSD,Monad,v3,23525.82775,,12985269.44,138,stables,Core
+USDe,Mantle,v3,22533.12913,,3827272.408,269,stables,Core
+EURC,Base,v3,21460.11571,,5787290.434,364,stables,Core
+USDC,Scroll,v3,21363.79594,,434180.739,365,stables,Core
+WBTC,Polygon,v2,20576.50113,0,98959.66575,364,BTC,Core
+WETH,Scroll,v3,20510.08967,,2288808.529,365,ETH,Core
+USDC,Linea,v3,18980.97119,,3987653.175,362,stables,Core
+USDC.e,Gnosis,v3,16855.56725,,4561186.015,364,stables,Core
+USDT,OP Mainnet,v3,16638.50095,17647.60407,4220495.286,365,stables,Core
+USDC (0x7f5c),OP Mainnet,v3,16617.68241,17883.31779,1203420.392,176,stables,Core
+USDT.e,Avalanche,v2,15444.75019,0,251059.1386,129,stables,Core
+wS,Sonic,v3,15166.35017,,2746520.67,365,other,Core
+WXDAI,Gnosis,v3,14953.67904,,1432942.302,365,stables,Core
+FDUSD,BSC,v3,12779.01959,,809510.6191,365,stables,Core
+RAI,Ethereum,v2,12346.03062,13622.46835,61736.61458,365,stables,Core
+USDC.e,Sonic,v3,11742.36053,,3876936.107,241,stables,Core
+USDC,ZKsync Era,v3,11356.7272,,347493.0835,364,stables,Core
+USDT,Avalanche,v4,10333.56629,,8442244.358,123,stables,Hub: Core
+RLUSD,Ethereum,v4,10119.15723,,3163425.908,180,stables,"Hub: Core, Hub: Sentora"
+WETH,Monad,v3,10093.47063,,8589006.397,138,ETH,Core
+AUSD,Monad,v3,9762.161099,,5217824.461,138,stables,Core
+WBTC,Polygon,v3,9673.209546,85092.82277,2716284.972,365,BTC,Core
+GNO,Gnosis,v3,9510.277507,,1449843.886,365,other,Core
+LUSD,Arbitrum,v3,8433.963041,8243.225107,92263.0636,364,stables,Core
+CRV,Ethereum,v3,8307.172794,102241.4485,380170.797,365,other,Core
+WETH,Gnosis,v3,7822.288495,,2540873.995,365,ETH,Core
+LINK,Ethereum,v3,7652.115764,192045.8165,5112321.917,365,other,Core
+LUSD,Ethereum,v3,6920.075318,6907.929621,748877.8949,365,stables,Core
+DAI,OP Mainnet,v3,6562.288573,8653.683388,498214.0598,365,stables,Core
+WBNB,BSC,v3,6096.31329,,3626663.156,365,other,Core
+USDbC,Base,v3,6047.48868,,184171.4475,365,stables,Core
+SUSD,Ethereum,v2,5927.368258,5877.248157,48297.01513,224,stables,Core
+USDT,Linea,v3,5168.66422,,1133191.64,362,stables,Core
+WETH,Polygon,v2,4993.075584,0,89068.36385,364,ETH,Core
+EURC,Avalanche,v3,4929.067341,5209.184952,988950.5494,365,stables,Core
+xETH,X Layer,v3,4712.292033,,4440830.941,229,ETH,Core
+LINK,Ethereum,v2,4515.115877,4601.839299,22577.83732,365,other,Core
+tBTC,Ethereum,v3,4288.005788,60089.23846,2311262.103,365,BTC,Core
+FRAX,Ethereum,v3,4203.01693,4058.034548,77329.56994,365,stables,"Core, EtherFi"
+WAVAX,Avalanche,v4,4071.599818,,2452016.935,123,other,Hub: Core
+USDC,X Layer,v3,3814.681588,,5733545.101,59,stables,Core
+MAI,Avalanche,v3,3763.472702,3735.009506,3859.723075,365,stables,Core
+WBTC,OP Mainnet,v3,3713.427036,16343.52852,952263.1543,365,BTC,Core
+weETH,Ethereum,v3,3560.577284,1261296.426,784264.4509,365,ETH,"Core, EtherFi"
+USDC,Avalanche,v4,3462.676604,,3244062.323,122,stables,Hub: Core
+BTCB,BSC,v3,3404.705031,,1779492.769,365,BTC,Core
+USDT0,MegaETH,v3,3237.151964,,394827.6238,202,stables,Core
+GUSD,Ethereum,v2,3206.110649,3093.040423,16032.16308,365,stables,Core
+FRAX,Arbitrum,v3,3172.0535,3104.504533,59918.23047,365,stables,Core
+RPL,Ethereum,v3,2801.49761,2701.529847,277751.4967,365,other,Core
+USDe,MegaETH,v3,2594.216621,,5892776.395,197,stables,Core
+BTC.b,Avalanche,v3,2585.670646,45444.34567,3138748.305,365,BTC,Core
+WBTC.e,Avalanche,v2,2348.695825,0,11776.91925,364,BTC,Core
+USDC,Gnosis,v3,2314.10329,,21547.25703,365,stables,Core
+SNX,Ethereum,v3,2154.948518,2222.546549,17691.68337,365,other,Core
+AUSD,Avalanche,v3,1642.806354,1683.406314,253168.6737,364,stables,Core
+WAVAX,Avalanche,v2,1522.886771,0,21218.7456,364,other,Core
+TUSD,Ethereum,v2,1518.213983,1273.983025,59232.36501,364,stables,Core
+USDe,Ethereum,v4,1448.426872,,218487.9756,180,stables,"Hub: Plus, Hub: Sentora"
+crvUSD,Ethereum,v3,1393.550473,1713.091361,127612.3434,365,stables,Core
+xSOL,X Layer,v3,1348.545274,,405074.6579,229,other,Core
+AmmUSDC,Ethereum,v2,1218.73017,1548.132463,20539.89408,178,stables,AMM
+weETH,Arbitrum,v3,1159.756415,4090.383432,203983.258,364,ETH,Core
+WMATIC,Polygon,v2,1121.596509,0,13611.97869,365,other,Core
+ARB,Arbitrum,v3,1068.105699,10362.56493,428596.1197,365,other,Core
+WETH,ZKsync Era,v3,1014.87908,,411457.5868,365,ETH,Core
+cbETH,Base,v3,952.9516766,,635488.9794,365,ETH,Core
+LUSD,OP Mainnet,v3,945.7987939,948.4389711,23839.56938,365,stables,Core
+USDG,X Layer,v3,939.7431968,,385904.7624,229,stables,Core
+WETH,Sonic,v3,937.492012,,231380.6215,365,ETH,Core
+FRAX,Ethereum,v2,892.6811026,860.7887479,4463.853117,365,stables,Core
+EURC,Ethereum,v4,851.7572695,,426625.8683,180,stables,Hub: Core
+UNI,Ethereum,v2,823.807479,818.4099339,4119.449441,365,other,Core
+DPI,Ethereum,v2,804.4950013,905.8755633,4022.885335,365,other,Core
+WBTC.e,Avalanche,v3,699.3202865,775.891612,252672.012,365,BTC,Core
+USDC,Base,v4,686.9526833,,3932341.026,50,stables,Hub: Coinbase Stocks
+AmmDAI,Ethereum,v2,658.5680183,700.0621975,12712.78657,179,stables,AMM
+USDC,Celo,v3,609.639687,,155965.7564,363,stables,Core
+BAL,Ethereum,v3,594.1014143,29727.12929,42784.77684,364,other,Core
+cbETH,Ethereum,v3,569.9536331,3842.895909,286397.4885,365,ETH,Core
+UST,Ethereum,v2,519.8690041,139.7848042,860.6149162,365,stables,Core
+USDT,ZKsync Era,v3,517.1617719,,57630.52635,364,stables,Core
+USDC.e,Soneium,v3,453.286115,,403927.6784,27,stables,Core
+mUSD,Linea,v3,363.4819464,,35975.02556,348,stables,Core
+weETH,Scroll,v3,331.4403783,,25411.27758,364,ETH,Core
+WETH,MegaETH,v3,319.4783978,,208145.765,276,ETH,Core
+mUSD,Ethereum,v3,309.1446086,310.6221139,20183.78467,350,stables,Core
+AmmUSDT,Ethereum,v2,287.2246428,374.0619581,6082.944318,178,stables,AMM
+wstETH,Scroll,v3,271.9864604,,82419.27681,365,ETH,Core
+FRAX,Avalanche,v3,254.7929617,258.6421668,6725.374662,365,stables,Core
+AmmWBTC,Ethereum,v2,247.5527521,388.4022568,5478.820634,178,BTC,AMM
+CRV,Ethereum,v2,240.378553,244.6598617,1202.012988,365,other,Core
+LUSD,Ethereum,v2,239.0278113,446.8305054,111.4147096,362,stables,Core
+KNC,Ethereum,v2,231.2528062,247.831597,1095.728861,359,other,Core
+tBTC,Base,v3,199.94649,,57158.15137,365,BTC,Core
+FBTC,Ethereum,v3,188.0719159,188.1836324,63168.80818,364,BTC,Core
+DPI,Polygon,v3,184.1788129,186.7011512,2199.876665,365,other,Core
+WBTC,Linea,v3,176.9969621,,67092.92324,363,BTC,Core
+SUSHI,Polygon,v3,168.1994329,167.8949334,9340.43378,365,other,Core
+CELO,Celo,v3,156.320873,,26695.52947,363,other,Core
+OP,OP Mainnet,v3,125.1125859,2002.170272,66916.27973,365,other,Core
+LINK,Arbitrum,v3,122.9209098,11298.90857,168404.8994,365,other,Core
+BUSD,Ethereum,v2,107.6653847,108.3017294,10917.16596,360,stables,Core
+AmmWETH,Ethereum,v2,103.7964363,106.9111095,3494.768957,180,ETH,AMM
+LINK,Polygon,v2,99.48421858,0,497.4715418,365,other,Core
+wstETH,OP Mainnet,v3,94.3264281,8925.4018,619027.0898,365,ETH,Core
+WBTC,Ethereum,v4,93.2080994,,301882.8405,180,BTC,"Hub: Core, Hub: Prime"
+wstETH,Base,v3,86.9015267,,2487676.222,365,ETH,Core
+LDO,Ethereum,v3,85.30330511,216.0508539,38035.9984,364,other,Core
+ENS,Ethereum,v3,82.30268039,36177.10332,15910.12253,365,other,Core
+LINK,Polygon,v3,82.19185804,2167.16376,66412.78302,365,other,Core
+WETH,Celo,v3,72.42795143,,221708.6299,363,ETH,Core
+MANA,Ethereum,v2,70.06013375,74.30379523,7006.715436,365,other,Core
+LINK.e,Avalanche,v3,66.69245196,438.6437329,45462.2771,365,other,Core
+USDe,Avalanche,v3,66.57890693,66.3725457,2741.242552,365,stables,Core
+BAL,Polygon,v3,65.45366701,67.02874413,1392.401922,365,other,Core
+MKR,Ethereum,v2,62.90085384,79.5857929,314.5358217,365,other,Core
+EURS,Arbitrum,v3,61.36161061,61.64230321,6792.86419,365,stables,Core
+EURC,Arc,v4,60.05330207,,222225.1777,62,stables,Hub: Core
+UNI,Ethereum,v3,58.56536901,363.9897378,65856.74411,365,other,Core
+WETH,Soneium,v3,51.45747578,,21336.55225,362,ETH,Core
+SNX,Ethereum,v2,51.37000297,53.46859692,256.8757443,365,other,Core
+wstETH,Arbitrum,v3,47.72374088,18291.20936,2068267.782,364,ETH,Core
+USDT,Soneium,v3,47.35471602,,2928.849279,362,stables,Core
+ZK,ZKsync Era,v3,46.08592662,,26782.40191,365,other,Core
+ENJ,Ethereum,v2,44.58287928,52.16765585,220.6331956,364,other,Core
+weETH,Base,v3,43.30600127,,10400.28774,337,ETH,Core
+MAI,OP Mainnet,v3,32.89661757,47.69276,651.8671913,365,stables,Core
+cbBTC,Ethereum,v4,30.33320735,,83392.3523,180,BTC,"Hub: Core, Hub: Prime"
+WETH.e,Avalanche,v4,30.26195863,,75102.30505,123,ETH,Hub: Core
+sUSD,OP Mainnet,v3,29.99756891,538.6844616,419863.8735,1,stables,Core
+PAX,Ethereum,v2,28.83204608,0,52623.74648,1,other,Core
+rETH,Arbitrum,v3,28.50026678,1299.891733,51422.56666,365,ETH,Core
+CRV,Polygon,v3,25.18981558,27.70370546,1280.168219,365,other,Core
+wstETH,Polygon,v3,23.16870146,247.9139226,94852.2177,364,ETH,Core
+Cake,BSC,v3,23.05183662,,21914.10735,365,other,Core
+jEUR,Polygon,v3,21.38528241,17.97907067,3141.403034,365,stables,Core
+CRV,Polygon,v2,20.4905976,0,102.4633149,365,other,Core
+BTC.b,Avalanche,v4,19.79957946,,52798.04866,123,BTC,Hub: Core
+1INCH,Ethereum,v3,19.07976663,31.91044052,10398.76626,364,other,Core
+xBTC,X Layer,v3,18.89178,,204588.9012,229,BTC,Core
+KNC,Ethereum,v3,16.6182699,18.61435314,1583.818304,365,other,Core
+cirBTC,Arc,v4,13.8753609,,149480.6517,60,BTC,Hub: Core
+BAL,Polygon,v2,12.09706178,0,60.66931769,363,other,Core
+BAL,Ethereum,v2,11.11254674,12.60087773,55.12062543,364,other,Core
+CVX,Ethereum,v2,10.75504138,61.36504455,239.3899564,82,other,Core
+YFI,Ethereum,v2,9.817326792,10.72395119,49.0915605,365,other,Core
+LINK,OP Mainnet,v3,9.808941448,582.5431555,12820.58668,365,other,Core
+ENS,Ethereum,v2,8.858277046,9.568920346,44.29609698,365,other,Core
+agEUR,Polygon,v3,8.51509056,8.539569847,1832.411518,365,stables,Core
+XSUSHI,Ethereum,v2,7.406566218,7.366186871,37.03695157,365,other,Core
+MaticX,Polygon,v3,7.034833056,608.1165915,9245.929444,365,other,Core
+1INCH,Ethereum,v2,4.811476917,5.661797781,24.05992045,365,other,Core
+REN,Ethereum,v2,4.521857071,4.238888618,21.73781442,364,other,Core
+GHST,Polygon,v2,3.887105868,0,19.4375818,365,stables,Core
+WETH,Arc,v4,3.25851216,,33142.65447,60,ETH,Hub: Core
+MAI,Arbitrum,v3,3.106599845,15.44826646,198.1918397,365,stables,Core
+GHST,Polygon,v3,3.01270835,2.842918906,681.3291295,365,stables,Core
+rETH,Ethereum,v3,2.911361901,141502.2988,109281.1632,365,ETH,Core
+wstETH,Gnosis,v3,2.619487379,,67172.16786,365,ETH,Core
+wstETH,ZKsync Era,v3,2.225295755,,3630.625158,350,ETH,Core
+BAT,Ethereum,v2,1.797895993,1.636483637,179.8077732,365,other,Core
+ZRX,Ethereum,v2,1.52270542,1.424005396,152.7805711,364,other,Core
+wstETH,Linea,v3,1.271103691,,10999.50207,362,ETH,Core
+SCR,Scroll,v3,1.23757732,,412.3351972,365,other,Core
+MKR,Ethereum,v3,0.6788377928,138.1615222,2039.816956,365,other,Core
+EURC,Avalanche,v4,0.5489250929,,768.5302105,123,stables,Hub: Core
+rsETH,Ethereum,v3,0.24998512,531.6466945,64230.12159,365,ETH,"Core, Prime (Lido)"
+miMATIC,Polygon,v3,0.2002764923,0.5381559748,10.69946946,365,stables,Core
+rETH,OP Mainnet,v3,0.1148940795,34.41053369,1984.965768,365,ETH,Core
+ETHx,Ethereum,v3,0.06282649983,6822.904435,1505.548787,364,ETH,Core
+wstETH,BSC,v3,0.02726561394,,1859.224896,363,ETH,Core
+FXS,Ethereum,v3,0.007745889452,0.0008652181329,2.606110124,365,other,Core
+STG,Ethereum,v3,0.007250803135,0.002162565522,1.708360257,365,other,Core
+LBTC,Ethereum,v3,0.002276748361,4260.098587,2480.612433,365,BTC,Core
+cirBTC,Ethereum,v3,0.001594302644,,66.41614854,7,BTC,Core
+osETH,Ethereum,v3,0.0001501065649,15782.37643,656.3692279,365,ETH,Core
+rsETH,Arbitrum,v3,0,10.33454131,0,364,ETH,Core
+sUSDe,Ink,v3,0,,,0,stables,Core
+rsETH,Ethereum,v4,0,,0,180,ETH,Hub: Core
+sAVAX,Avalanche,v3,0,11263.27454,0,364,other,Core
+sUSDe,Ethereum,v4,0,,0,180,stables,Hub: Plus
+sAVAX,Avalanche,v4,0,,0,123,other,Hub: Core
+sUSDe,Ethereum,v3,0,18463.83391,0,365,stables,"Core, Prime (Lido)"
+AmmUniRENWETH,Ethereum,v2,0,,,0,ETH,AMM
+AmmUniLINKWETH,Ethereum,v2,0,,,0,ETH,AMM
+sDAI,Ethereum,v3,0,0.006718170079,0,365,stables,Core
+sDAI,Gnosis,v3,0,0,0,365,stables,Core
+AmmGUniDAIUSDC,Ethereum,v2,0,0,0,89,stables,AMM
+sUSDe,Avalanche,v3,0,7.67275511,0,365,stables,Core
+AmmUniMKRWETH,Ethereum,v2,0,,,0,ETH,AMM
+ezETH,Arbitrum,v3,0,448.7122696,0,364,ETH,Core
+AmmGUniUSDCUSDT,Ethereum,v2,0,,,0,stables,AMM
+AmmUniDAIUSDC,Ethereum,v2,0,,,0,stables,AMM
+eUSDe,Ethereum,v3,0,4.165769598,0,365,stables,Core
+eBTC,Ethereum,v3,0,1896.249793,0,365,BTC,Core
+ezETH,Ethereum,v3,0,736.1823131,0,365,ETH,"Core, Prime (Lido)"
+ezETH,Ink,v3,0,,,0,ETH,Core
+ezETH,Linea,v3,0,0,0,362,ETH,Core
+ezETH,MegaETH,v3,0,,0,0,ETH,Core
+AmmUniDAIWETH,Ethereum,v2,0,,,0,ETH,AMM
+kBTC,Ethereum,v4,0,,0,20,BTC,Hub: Sentora
+ezETH,Base,v3,0,0,0,364,ETH,Core
+kBTC,Ink,v3,0,,,0,BTC,Core
+kHYPE,Ink,v3,0,,,0,other,Core
+sUSDe,Mantle,v3,0,,0,269,stables,Core
+AmmUniCRVWETH,Ethereum,v2,0,,,0,ETH,AMM
+AmmUniBATWETH,Ethereum,v2,0,,,0,ETH,AMM
+AmmUniAAVEWETH,Ethereum,v2,0,,,0,ETH,AMM
+mWIN,Ethereum,v3,0,,0,0,stables,Horizon
+mGLOBAL,Ethereum,v3,0,,0,0,stables,Horizon
+stMATIC,Polygon,v3,0,71.57788407,0,365,other,Core
+sUSDe,Monad,v3,0,0,0,138,stables,Core
+AAVE,OP Mainnet,v3,0,586.5891149,0,365,other,Core
+AAVE,Polygon,v3,0,5016.651406,0,365,other,Core
+weETH,ZKsync Era,v3,0,0,0,364,ETH,Core
+wrsETH,Avalanche,v3,0,0,0,355,ETH,Core
+wrsETH,Base,v3,0,0,0,275,ETH,Core
+wrsETH,Ink,v3,0,,,0,ETH,Core
+wrsETH,Linea,v3,0,0,0,363,ETH,Core
+wrsETH,Mantle,v3,0,,0,269,ETH,Core
+wrsETH,Plasma,v3,0,,,0,ETH,Core
+wrsETH,ZKsync Era,v3,0,0,0,364,ETH,Core
+AAVE,Polygon,v2,0,0,0,365,other,Core
+AAVE,Ethereum,v4,0,,0,180,other,Hub: Core
+sUSDe,Plasma,v3,0,,0,363,stables,Core
+wstETH,Ethereum,v4,0,,0,180,ETH,"Hub: Core, Hub: Prime"
+wstETH,MegaETH,v3,0,,0,277,ETH,Core
+wstETH,Monad,v3,0,0,0,138,ETH,Core
+AAVE,Ethereum,v3,0,7053992.978,0,365,other,Core
+AAVE,Ethereum,v2,0,0,0,365,other,Core
+AAVE,Base,v3,0,0,0,365,other,Core
+xBETH,X Layer,v3,0,,0,79,ETH,Core
+AAVE,Arbitrum,v3,0,2352.204349,0,365,other,Core
+AAPLc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+xOKSOL,X Layer,v3,0,,0,79,other,Core
+weETH,Plasma,v3,0,,0,363,ETH,Core
+weETH,Monad,v3,0,0,0,138,ETH,Core
+weETH,Linea,v3,0,0,0,362,ETH,Core
+weETH,Ink,v3,0,,,0,ETH,Core
+sUSDe,ZKsync Era,v3,0,0,0,364,stables,Core
+cbBTC,Monad,v3,0,0,0,138,BTC,Core
+stS,Sonic,v3,0,0,0,364,other,Core
+stcUSD,MegaETH,v3,0,,0,132,stables,Core
+syrupUSDC,Arc,v4,0,,0,40,stables,Hub: Core
+syrupUSDC,Base,v3,0,0,0,295,stables,Core
+syrupUSDC,Monad,v3,0,0,0,138,stables,Core
+syrupUSDG,Ethereum,v4,0,,0,106,stables,Hub: Global Dollar
+syrupUSDT,Ethereum,v3,0,50.81374298,0,348,stables,Core
+syrupUSDT,Ink,v3,0,,,0,stables,Core
+syrupUSDT,Mantle,v3,0,,0,269,stables,Core
+syrupUSDT,Plasma,v3,0,,0,363,stables,Core
+tBTC,Arbitrum,v3,0,744.9374283,0,365,BTC,Core
+AmmBptWBTCWETH,Ethereum,v2,0,,,0,BTC,AMM
+AmmBptBALWETH,Ethereum,v2,0,,,0,ETH,AMM
+tETH,Ethereum,v3,0,29.96527639,0,365,ETH,"Core, Prime (Lido)"
+AMZNc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+AMPL,Ethereum,v2,0,4614180.85,1499522.66,0,other,Core
+AAVE.e,Avalanche,v3,0,231.6458213,0,365,other,Core
+AAVE.e,Avalanche,v2,0,0,0,364,other,Core
+weETH,Ethereum,v4,0,,0,180,ETH,Hub: Core
+AmmUniSNXWETH,Ethereum,v2,0,,,0,ETH,AMM
+USCC,Ethereum,v3,0,,0,0,stables,Horizon
+AmmUniUNIWETH,Ethereum,v2,0,,,0,ETH,AMM
+PT-USDe-15JAN2026,Plasma,v3,0,,,0,stables,Core
+PT-USDe-9APR2026,Plasma,v3,0,,,0,stables,Core
+PT-USDe-7MAY2026,Ethereum,v3,0,374.5562984,0,123,stables,Core
+PT-USDe-5FEB2026,Ethereum,v3,0,325.1919069,0,358,stables,Core
+PT-USDe-31JUL2025,Ethereum,v3,0,0,0,30,stables,Core
+USDe,Avalanche,v4,0,,0,19,stables,Hub: Core
+PT-USDe-27NOV2025,Ethereum,v3,0,3277.956543,0,365,stables,Core
+PT-USDe-25SEP2025,Ethereum,v3,0,0.01632644139,0,365,stables,Core
+USDe,Ink,v3,0,,,0,stables,Core
+PT-USDe-18JUN2026,Plasma,v3,0,,0,144,stables,Core
+PT-USDG-29OCT2026,X Layer,v3,0,,0,65,stables,Core
+USDT0,Mantle,v3,0,,,0,stables,Core
+PT-USDG-28MAY2026,Ethereum,v3,0,0,0,87,stables,Core
+USDe,X Layer,v3,0,,0,21,stables,Core
+USDm,Celo,v3,0,,,0,stables,Core
+PT-USDG-25FEB2027,X Layer,v3,0,,0,25,stables,Core
+PT-AUSD-8OCT2026,Monad,v3,0,0,0,81,stables,Core
+PT-AUSD-17DEC2026,Monad,v3,0,0,0,39,stables,Core
+PT sUSDe,Ethereum,v4,0,,0,180,stables,Hub: Plus
+USD₮,Celo,v3,0,,,0,stables,Core
+USD₮0,Ink,v3,0,,,0,stables,Core
+PT-eUSDE-14AUG2025,Ethereum,v3,0,0.01567916589,0,186,stables,Core
+PT-eUSDE-29MAY2025,Ethereum,v3,0,0.0491610065,0,365,stables,Core
+PT USDG,Ethereum,v4,0,,0,143,stables,Hub: Global Dollar
+PT-srUSDe-25JUN2026,Ethereum,v3,0,0,0,169,stables,Core
+SolvBTC,Ink,v3,0,,,0,BTC,Core
+SUSHI,Polygon,v2,0,0,0,365,other,Core
+STETH,Ethereum,v2,0,0,,0,ETH,Core
+USDC.e,Avalanche,v2,0,,,0,stables,Core
+SPCXc,Base,v4,0,,0,15,other,Hub: Coinbase Stocks
+RENFIL,Ethereum,v2,0,,,0,other,Core
+PYUSD,Ethereum,v4,0,,0,23,stables,Hub: Sentora
+USDG,Ink,v3,0,,,0,stables,Core
+PT-srUSDe-2APR2026,Ethereum,v3,0,2.012648091,0,171,stables,Core
+PT-srUSDe-22OCT2026,Ethereum,v3,0,0,0,147,stables,Core
+PT-sUSDE-15JAN2026,Plasma,v3,0,,,0,stables,Core
+PT-sUSDE-9APR2026,Plasma,v3,0,,,0,stables,Core
+PT-sUSDE-7MAY2026,Ethereum,v3,0,0,0,204,stables,Core
+PT-sUSDE-5FEB2026,Ethereum,v3,0,3.352712973,0,358,stables,Core
+PT-sUSDE-31JUL2025,Ethereum,v3,0,2.390686731,0,327,stables,Core
+PT-sUSDE-27NOV2025,Ethereum,v3,0,70.16964588,0,365,stables,Core
+PT-sUSDE-25SEP2025,Ethereum,v3,0,23.92851109,0,365,stables,Core
+USDT,Polygon,v2,0,,,0,stables,Core
+PT-sUSDE-22OCT2026,Plasma,v3,0,,0,146,stables,Core
+PT-sUSDE-18JUN2026,Plasma,v3,0,,0,126,stables,Core
+PT USDe,Ethereum,v4,0,,0,180,stables,Hub: Plus
+USTB,Ethereum,v3,0,,0,0,stables,Horizon
+AmmUniUSDCWETH,Ethereum,v2,0,,,0,ETH,AMM
+DAI.e,Avalanche,v2,0,,,0,stables,Core
+GHO,Avalanche,v3,0,12827.97131,1819303.835,0,stables,Core
+GHO,Arbitrum,v3,0,7963.316976,1418230.76,0,stables,Core
+FEI,Ethereum,v2,0,575.638965,,0,stables,Core
+FBTC,Mantle,v3,0,,0,268,BTC,Core
+EURm,Celo,v3,0,,,0,stables,Core
+WETH.e,Avalanche,v2,0,,,0,ETH,Core
+DPI,Polygon,v2,0,0,0,365,other,Core
+WMNT,Mantle,v3,0,,0,269,other,Core
+WOKB,X Layer,v3,0,,,0,other,Core
+BTC.b,MegaETH,v3,0,,0,277,BTC,Core
+GHO,Ethereum,v3,0,48745600.88,192045882.2,0,stables,"Core, Horizon, Prime (Lido)"
+WXPL,Plasma,v3,0,,0,358,other,Core
+XAUt,Ethereum,v3,0,3270.074687,0,365,other,Core
+XAUt,Ethereum,v4,0,,0,180,other,Hub: Core
+XAUt0,Plasma,v3,0,,0,363,other,Core
+BTC.b,Ethereum,v3,0,45.16039594,0,231,BTC,Core
+TSLAc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+AmmUniYFIWETH,Ethereum,v2,0,,,0,ETH,AMM
+AmmUniWBTCWETH,Ethereum,v2,0,,,0,BTC,AMM
+AmmUniWBTCUSDC,Ethereum,v2,0,,,0,BTC,AMM
+GHO,Base,v3,0,,2990193.144,0,stables,Core
+GHO,Ethereum,v4,0,,1077082.233,0,stables,"Hub: Core, Hub: Plus, Hub: Prime"
+USYC,Ethereum,v3,0,,0,0,other,Horizon
+LBTC,Base,v3,0,0,0,365,BTC,Core
+VBILL,Ethereum,v3,0,,0,0,stables,Horizon
+PAXGy,Ethereum,v4,0,,0,3,other,Hub: Global Dollar
+PAXG,Ethereum,v4,0,,0,66,other,Hub: Global Dollar
+OUSD,Ethereum,v4,0,,0,23,stables,Hub: Sentora
+NVDAc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+MSFTc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+METAc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+LINK,Ethereum,v4,0,,0,180,other,Hub: Core
+LBTC,Ethereum,v4,0,,0,180,BTC,Hub: Core
+JTRSY,Ethereum,v3,0,,0,0,stables,Horizon
+GHO,Gnosis,v3,0,,287236.4003,0,stables,Core
+JAAA,Ethereum,v3,0,,0,0,stables,Horizon
+HINC,Ethereum,v3,0,,0,0,other,Horizon
+GOOGLc,Base,v4,0,,0,51,other,Hub: Coinbase Stocks
+GHO,X Layer,v3,0,,20.102434,0,stables,Core
+GHO,Plasma,v3,0,,12897733.2,0,stables,Core
+GHO,Monad,v3,0,,12694272.95,0,stables,Core
+WETH,Ink,v3,0,,,0,ETH,Core
+GHO,Mantle,v3,0,,2677416.094,0,stables,Core
+GHO,Ink,v3,0,,,0,stables,Core
+USDC,Ink,v3,0,,,0,stables,Core

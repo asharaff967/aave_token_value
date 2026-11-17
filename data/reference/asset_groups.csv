@@ -1,0 +1,210 @@
+asset,asset_group,chains,versions
+1INCH,other,1,"v2, v3"
+AAPLc,other,1,v4
+AAVE,other,5,"v2, v3, v4"
+AAVE.e,other,1,"v2, v3"
+AMPL,other,1,v2
+AMZNc,other,1,v4
+ARB,other,1,v3
+AUSD,stables,2,v3
+AmmBptBALWETH,ETH,1,v2
+AmmBptWBTCWETH,BTC,1,v2
+AmmDAI,stables,1,v2
+AmmGUniDAIUSDC,stables,1,v2
+AmmGUniUSDCUSDT,stables,1,v2
+AmmUSDC,stables,1,v2
+AmmUSDT,stables,1,v2
+AmmUniAAVEWETH,ETH,1,v2
+AmmUniBATWETH,ETH,1,v2
+AmmUniCRVWETH,ETH,1,v2
+AmmUniDAIUSDC,stables,1,v2
+AmmUniDAIWETH,ETH,1,v2
+AmmUniLINKWETH,ETH,1,v2
+AmmUniMKRWETH,ETH,1,v2
+AmmUniRENWETH,ETH,1,v2
+AmmUniSNXWETH,ETH,1,v2
+AmmUniUNIWETH,ETH,1,v2
+AmmUniUSDCWETH,ETH,1,v2
+AmmUniWBTCUSDC,BTC,1,v2
+AmmUniWBTCWETH,BTC,1,v2
+AmmUniYFIWETH,ETH,1,v2
+AmmWBTC,BTC,1,v2
+AmmWETH,ETH,1,v2
+BAL,other,2,"v2, v3"
+BAT,other,1,v2
+BTC.b,BTC,3,"v3, v4"
+BTCB,BTC,1,v3
+BUSD,stables,1,v2
+CELO,other,1,v3
+CRV,other,2,"v2, v3"
+CVX,other,1,v2
+Cake,other,1,v3
+DAI,stables,4,"v2, v3"
+DAI.e,stables,1,"v2, v3"
+DPI,other,2,"v2, v3"
+ENJ,other,1,v2
+ENS,other,1,"v2, v3"
+ETH,ETH,1,v3
+ETHx,ETH,1,v3
+EURC,stables,4,"v3, v4"
+EURS,stables,2,v3
+EURe,stables,1,v3
+EURm,stables,1,v3
+FBTC,BTC,2,v3
+FDUSD,stables,1,v3
+FEI,stables,1,v2
+FRAX,stables,3,"v2, v3"
+FXS,other,1,v3
+GHO,stables,10,"v3, v4"
+GHST,stables,1,"v2, v3"
+GNO,other,1,v3
+GOOGLc,other,1,v4
+GUSD,stables,1,v2
+HINC,other,1,v3
+JAAA,stables,1,v3
+JTRSY,stables,1,v3
+KNC,other,1,"v2, v3"
+LBTC,BTC,2,"v3, v4"
+LDO,other,1,v3
+LINK,other,4,"v2, v3, v4"
+LINK.e,other,1,v3
+LUSD,stables,3,"v2, v3"
+MAI,stables,3,v3
+MANA,other,1,v2
+METAc,other,1,v4
+MKR,other,1,"v2, v3"
+MSFTc,other,1,v4
+MaticX,other,1,v3
+NVDAc,other,1,v4
+OP,other,1,v3
+OUSD,stables,1,v4
+PAX,other,1,v2
+PAXG,other,1,v4
+PAXGy,other,1,v4
+PT USDG,stables,1,v4
+PT USDe,stables,1,v4
+PT sUSDe,stables,1,v4
+PT-AUSD-17DEC2026,stables,1,v3
+PT-AUSD-8OCT2026,stables,1,v3
+PT-USDG-25FEB2027,stables,1,v3
+PT-USDG-28MAY2026,stables,1,v3
+PT-USDG-29OCT2026,stables,1,v3
+PT-USDe-15JAN2026,stables,1,v3
+PT-USDe-18JUN2026,stables,1,v3
+PT-USDe-25SEP2025,stables,1,v3
+PT-USDe-27NOV2025,stables,1,v3
+PT-USDe-31JUL2025,stables,1,v3
+PT-USDe-5FEB2026,stables,1,v3
+PT-USDe-7MAY2026,stables,1,v3
+PT-USDe-9APR2026,stables,1,v3
+PT-eUSDE-14AUG2025,stables,1,v3
+PT-eUSDE-29MAY2025,stables,1,v3
+PT-sUSDE-15JAN2026,stables,1,v3
+PT-sUSDE-18JUN2026,stables,1,v3
+PT-sUSDE-22OCT2026,stables,1,v3
+PT-sUSDE-25SEP2025,stables,1,v3
+PT-sUSDE-27NOV2025,stables,1,v3
+PT-sUSDE-31JUL2025,stables,1,v3
+PT-sUSDE-5FEB2026,stables,1,v3
+PT-sUSDE-7MAY2026,stables,1,v3
+PT-sUSDE-9APR2026,stables,1,v3
+PT-srUSDe-22OCT2026,stables,1,v3
+PT-srUSDe-25JUN2026,stables,1,v3
+PT-srUSDe-2APR2026,stables,1,v3
+PYUSD,stables,1,"v3, v4"
+RAI,stables,1,v2
+REN,other,1,v2
+RENFIL,other,1,v2
+RLUSD,stables,1,"v3, v4"
+RPL,other,1,v3
+SCR,other,1,v3
+SNX,other,1,"v2, v3"
+SPCXc,other,1,v4
+STETH,ETH,1,v2
+STG,other,1,v3
+SUSD,stables,1,v2
+SUSHI,other,1,"v2, v3"
+SolvBTC,BTC,1,v3
+TSLAc,other,1,v4
+TUSD,stables,1,v2
+UNI,other,1,"v2, v3"
+USCC,stables,1,v3
+USDC,stables,17,"v2, v3, v4"
+USDC (0x2791),stables,1,v3
+USDC (0x7f5c),stables,1,v3
+USDC (0xff97),stables,1,v3
+USDC.e,stables,4,"v2, v3"
+USDG,stables,3,"v3, v4"
+USDS,stables,1,v3
+USDT,stables,9,"v2, v3, v4"
+USDT.e,stables,1,v2
+USDT0,stables,4,v3
+USDbC,stables,1,v3
+USDe,stables,8,"v3, v4"
+USDm,stables,2,v3
+USDt,stables,2,"v3, v4"
+USDtb,stables,1,v3
+USD₮,stables,1,v3
+USD₮0,stables,2,v3
+UST,stables,1,v2
+USTB,stables,1,v3
+USYC,other,1,v3
+VBILL,stables,1,v3
+WAVAX,other,1,"v2, v3, v4"
+WBNB,other,1,v3
+WBTC,BTC,5,"v2, v3, v4"
+WBTC.e,BTC,1,"v2, v3"
+WETH,ETH,18,"v2, v3, v4"
+WETH.e,ETH,1,"v2, v3, v4"
+WMATIC,other,1,v2
+WMNT,other,1,v3
+WOKB,other,1,v3
+WPOL,other,1,v3
+WXDAI,stables,1,v3
+WXPL,other,1,v3
+XAUt,other,1,"v3, v4"
+XAUt0,other,1,v3
+XSUSHI,other,1,v2
+YFI,other,1,v2
+ZK,other,1,v3
+ZRX,other,1,v2
+agEUR,stables,1,v3
+cbBTC,BTC,3,"v3, v4"
+cbETH,ETH,2,v3
+cirBTC,BTC,2,"v3, v4"
+crvUSD,stables,1,v3
+eBTC,BTC,1,v3
+eUSDe,stables,1,v3
+ezETH,ETH,6,v3
+frxUSD,stables,1,v4
+jEUR,stables,1,v3
+kBTC,BTC,2,"v3, v4"
+kHYPE,other,1,v3
+mGLOBAL,stables,1,v3
+mUSD,stables,3,v3
+mWIN,stables,1,v3
+miMATIC,stables,1,v3
+osETH,ETH,1,v3
+rETH,ETH,3,v3
+rsETH,ETH,2,"v3, v4"
+sAVAX,other,1,"v3, v4"
+sDAI,stables,2,v3
+sUSD,stables,1,v3
+sUSDe,stables,7,"v3, v4"
+stMATIC,other,1,v3
+stS,other,1,v3
+stcUSD,stables,1,v3
+syrupUSDC,stables,3,"v3, v4"
+syrupUSDG,stables,1,v4
+syrupUSDT,stables,4,v3
+tBTC,BTC,3,v3
+tETH,ETH,1,v3
+wS,other,1,v3
+weETH,ETH,9,"v3, v4"
+wrsETH,ETH,7,v3
+wstETH,ETH,12,"v3, v4"
+xBETH,ETH,1,v3
+xBTC,BTC,1,v3
+xETH,ETH,1,v3
+xOKSOL,other,1,v3
+xSOL,other,1,v3

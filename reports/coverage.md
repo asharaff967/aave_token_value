@@ -253,3 +253,11 @@ Tested with real requests. Nothing below is built into the pipeline.
 | ETH staking yield | DefiLlama yields `chart/747c1d2a-c668-4682-b9f9-296708a3dd90` (Lido stETH) | stETH APY | 2022-05-03 | 2026-11-15 | Daily, about 23:00 UTC | No | Free | 2.26% now. Nothing before May 2022 from this source |
 | Tokenized stock markets on Base | Aave v4 API, hub "Coinbase Stocks" on Base | Supplied, borrowed and rates for AAPLc, AMZNc, GOOGLc, METAc, MSFTc, NVDAc, TSLAc, SPCXc and USDC | 2026-10-25 (DefiLlama first V4 Base data) | 2026-11-15 | Daily | No | Free | $25.5M supplied; only USDC is borrowed ($7.4M). Already in the pool panel as `Hub: Coinbase Stocks` |
 | Native Bitcoin collateral | Aave v3 and v4 reserve lists | None found | | | | | | Every BTC reserve is a wrapped or tokenized form: WBTC ($2.5B), cbBTC ($1.6B), LBTC, tBTC, BTC.b, kBTC, BTCB, FBTC and smaller ones. They are grouped as `BTC` in the panel |
+
+## Addendum: findings from the Phase 3 pull (2026-11-17)
+
+1. **X Layer subgraph has no history.** Its only indexer returns "missing block" for every past block, so it cannot be read at daily cutoffs. X Layer launched on 2026-03-30, inside the Aave v3 API's 365-day rate window, so it is read like Plasma instead: rates from the Aave API, sizes from DefiLlama.
+2. **Point-in-time queries.** Every subgraph except X Layer answers `reserves(block: {number: N})`, which returns all reserves at once. The pipeline reads each subgraph at the block nearest every 00:00 UTC cutoff (block numbers from `coins.llama.fi/block/{chain}/{timestamp}`). This also gives the reserve factor in force on each date.
+3. **Subgraph oracle prices are not reliable.** Many reserves report a zero price, v2 quotes in ETH, and on some dates the stored price is stale (WETH at $1,782 on 2024-06-01). USD conversion uses DefiLlama's price by token address first.
+4. **Treasury accrual (`lifetimeReserveFactorAccrued`)** is not recorded at all on the Base and Monad subgraphs, and elsewhere it includes treasury mints other than interest, so it is lumpy. It is kept only as a rough check.
+5. **Panel against DefiLlama on 2026-11-15:** v3 supplied −0.2%, v3 borrowed −0.8%; v4 +13% (DefiLlama undercounts V4 Ethereum, as found in Phase 1); v2 within 10%.

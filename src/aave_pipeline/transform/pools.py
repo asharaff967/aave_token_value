@@ -152,6 +152,8 @@ def _subgraph_reserve(chain, version, market, df: pd.DataFrame, log: GapLog) -> 
         df["borrow_apr"] = np.where(ok, np.log(vb.shift(-1) / vb) * 365, np.nan)
         df["supply_apr"] = np.where(ok, (liq.shift(-1) / liq - 1) * 365, np.nan)
     df["rf_accrued_qty"] = np.where(one_day, df["rf_lifetime"].shift(-1) - df["rf_lifetime"], np.nan)
+    if (df["rf_lifetime"] == 0).all() and (df["borrowed_qty"] > 0).any():
+        df["rf_accrued_qty"] = np.nan  # this subgraph never records treasury accrual
 
     # Recorded balances can be negative for rebasing tokens (stETH on v2). Treat as missing.
     neg = (df["supplied_qty"] < 0) | (df["borrowed_qty"] < 0)
@@ -365,13 +367,21 @@ def build(log: GapLog) -> pd.DataFrame:
     frames = subgraph_frames(log) + api_only_frames(log) + v4_frames(log)
     panel = pd.concat([f.reindex(columns=[c for c in COLS if c not in ("asset_group", "supply_apy", "borrow_apy", "est_revenue_usd")])
                        for f in frames], ignore_index=True)
+    # Same guard as for subgraph data: a negative average rate is a data artefact.
+    neg = (panel["borrow_apr"] < -0.001) | (panel["supply_apr"] < -0.001)
+    for r in panel[neg].groupby(["chain", "version", "market", "asset"]).size().reset_index().itertuples():
+        log.add(r.version == "v4" and "Aave v4 API" or "Aave v3 API", f"{r.chain} {r.version} {r.market} {r.asset}",
+                f"{r[5]} day(s) with a negative average rate", "Average rates set to missing on those days")
+    panel.loc[neg, ["borrow_apr", "supply_apr"]] = np.nan
     panel["asset_group"] = panel["asset"].map(asset_group)
     panel["supply_apy"] = np.expm1(panel["supply_apr"])
     panel["borrow_apy"] = np.expm1(panel["borrow_apr"])
     # ESTIMATE: one day of borrow interest times the protocol's share. Subgraph markets use the
     # reserve factor in force that day; API-only markets and V4 use today's value on every date.
-    # Excludes flash loan fees, liquidation fees and (unless its reserve factor is 100%) GHO interest.
+    # Excludes flash loan fees, liquidation fees and GHO interest.
     panel["est_revenue_usd"] = panel["borrowed_usd"] * panel["borrow_apr"] / 365 * panel["reserve_factor"]
+    # GHO interest is excluded by specification (it is minted, not lent from suppliers).
+    panel.loc[panel["asset"].str.upper() == "GHO", "est_revenue_usd"] = np.nan
 
     # Same asset listed twice in one market (e.g. native and bridged USDC both called "USDC"):
     # keep them apart by suffixing the token address.

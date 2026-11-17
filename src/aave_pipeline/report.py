@@ -165,7 +165,7 @@ def overview(panel, chain_panel, by_version, shares, rank365, rank30, gap, start
          f"{panel['date'].min():%Y-%m-%d} to {panel['date'].max():%Y-%m-%d}. Daily at 00:00 UTC. "
          "Column definitions are in `data_dictionary.md`, gaps in `data_quality.md`.", "",
          "**Every revenue figure below marked \"estimated\" is borrowed × average borrow rate × reserve factor.** "
-         "It excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums, "
+         "It excludes flash loan fees, liquidation fees, GHO interest, partner fees and V4 risk premiums. "
          "The reserve factor is the one in force each day for markets read from The Graph, and today's value for the rest.", "",
          "## 1. Top 15 pools by estimated revenue (asset × chain × version)", "",
          "![o4](charts/o4_top15_pools_est_revenue.png)", "",

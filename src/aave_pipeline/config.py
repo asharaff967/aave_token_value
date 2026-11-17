@@ -76,7 +76,6 @@ ALL_SUBGRAPHS = {
     ("ZKsync Era", "v3", "Core"): "ENYSc8G3WvrbhWH8UZHrqPWYRcuyCaNmaTmoVp7uzabM",
     ("Linea", "v3", "Core"): "Gz2kjnmRV1fQj3R8cssoZa5y9VTanhrDo4Mh7nWW1wHa",
     ("Sonic", "v3", "Core"): "FQcacc4ZJaQVS9euWb76nvpSq2GxavBnUM6DU6tmspbi",
-    ("X Layer", "v3", "Core"): "3sfF6x49emXFzMov1q7AvRVCkVZpSTZxuKeLDXZY53sE",
     ("Monad", "v3", "Core"): "H36q2dDvJHQP1A2ayzL1XpjoB5aKuMZcB8iLa7nR3X3D",
     ("Ethereum", "v2", "Core"): "8wR23o1zkS4gpLqLNU4kG3JHYVucqGyopL5utGxP2q1N",
     ("Polygon", "v2", "Core"): "H1Et77RZh3XEf27vkAmJyzgCME2RSFLtDS2f4PPW6CGp",
@@ -92,6 +91,9 @@ API_ONLY_MARKETS = {
     "AaveV3MegaETH": ("MegaETH", "Core", "aave-v3"),
     "AaveV3Soneium": ("Soneium", "Core", "aave-v3"),
     "AaveV3Ink": ("Ink", "Core", None),  # not tracked by DefiLlama
+    # X Layer has a subgraph, but its only indexer keeps no history (every past-block query fails).
+    # The market launched 2026-03-30, so the API's 365-day rate window covers its whole life.
+    "AaveV3XLayer": ("X Layer", "Core", "aave-v3"),
     "AaveV3EthereumHorizon": ("Ethereum", "Horizon", "aave-horizon-rwa"),
 }
 
@@ -109,7 +111,7 @@ SUBGRAPH_START = {
     ("BSC", "v3", "Core"): "2024-01-24", ("Base", "v3", "Core"): "2023-08-23",
     ("Scroll", "v3", "Core"): "2024-02-10", ("ZKsync Era", "v3", "Core"): "2024-09-21",
     ("Linea", "v3", "Core"): "2025-02-12", ("Sonic", "v3", "Core"): "2025-03-04",
-    ("X Layer", "v3", "Core"): "2026-03-30", ("Monad", "v3", "Core"): "2026-07-02",
+    ("Monad", "v3", "Core"): "2026-07-02",
     ("Ethereum", "v2", "Core"): "2020-12-01", ("Polygon", "v2", "Core"): "2021-04-01",
     ("Avalanche", "v2", "Core"): "2021-10-05",
 }
@@ -118,5 +120,5 @@ SUBGRAPH_START = {
 LLAMA_BLOCK_CHAIN = {
     "Ethereum": "ethereum", "Polygon": "polygon", "Avalanche": "avax", "Arbitrum": "arbitrum",
     "OP Mainnet": "optimism", "Gnosis": "xdai", "BSC": "bsc", "Base": "base", "Scroll": "scroll",
-    "ZKsync Era": "era", "Linea": "linea", "Sonic": "sonic", "X Layer": "xlayer", "Monad": "monad",
+    "ZKsync Era": "era", "Linea": "linea", "Sonic": "sonic", "Monad": "monad",
 }
