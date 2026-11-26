@@ -43,6 +43,7 @@ make test
 | `reports/coverage.md` | What each data source provides, tested |
 | `reports/data_quality.md` | Every gap found. Nothing is forward filled |
 | `reports/meeting_summary.md` | Phase 2 summary for the team meeting |
+| `reports/h5_borrow_and_stake.md` | H5 worked example: stETH vs. WETH spread and capacity ΔB on three dates (`make h5`) |
 | `src/aave_pipeline/fetch/` | One module per source. Raw responses are saved with their pull time |
 | `src/aave_pipeline/transform/` | Cleaning only. Reads `data/raw/`, no network |
 | `src/aave_pipeline/build.py` | Runs the transforms, charts and reports |

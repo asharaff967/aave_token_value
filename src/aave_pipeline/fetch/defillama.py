@@ -34,3 +34,9 @@ def coin_chart(coin: str, start_ts: int, end_ts: int, refresh: bool = False) -> 
         out.extend(prices)
         ts = prices[-1]["timestamp"] + DAY // 2
     return out
+
+
+def yield_chart(pool: str, name: str, refresh: bool = False):
+    """Daily yield history for one DefiLlama yields pool (for example Lido stETH)."""
+    return cached_request(SRC, f"yields_{name}", f"https://yields.llama.fi/chart/{pool}",
+                          refresh=refresh, min_interval=1.0)

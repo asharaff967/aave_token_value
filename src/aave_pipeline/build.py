@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from . import charts, report
+from . import charts, h5, report
 from .config import PROCESSED, REFERENCE, REPORTS
 from .transform import pools, prices, protocol
 from .transform.common import GapLog
@@ -86,6 +86,8 @@ def main():
     gap.to_csv(PROCESSED / "panel_vs_defillama.csv", index=False)
     shares = charts.make_overview(panel, chain_panel, events, rank365, start, end)
     report.overview(panel, chain_panel, by_version, shares, rank365, rank30, gap, start, end)
+
+    h5.build(panel, log)  # H5 borrow-and-stake worked example
 
     write_quality(log)
     print(f"pool_panel:   {len(panel):,} rows, {panel.groupby(['chain', 'version', 'market', 'asset']).ngroups} pools, "

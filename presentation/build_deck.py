@@ -376,15 +376,15 @@ notes(c, "Speaker script, approximately 50 seconds\n\nOur professor warned us th
 d = prs.slides.add_slide(BLANK)
 set_bg(d, LIGHT_BG)
 header(d, "DATA FOR PART 3", "What data we have for the forecast model",
-       "Checked against the feature list on slide 13. Seven features still need a data source.")
+       "Checked against the feature list on slide 13. We cut the five features with no data source.")
 rows = [
     ("Market", "AAVE, BTC, ETH returns; momentum; realized volatility", "", ""),
-    ("Lending activity", "Loans growth in tokens; utilization; borrow APR; net supplied flows", "", "Active borrowers"),
-    ("Revenue & valuation", "Revenue and fees; buyback regime", "GHO supply", "Market cap (AAVE supply)"),
-    ("Leverage & governance", "", "Liquidations", "Perp funding; bad debt; looped borrowing; governance votes"),
-    ("Macro & regulation", "USDC deposit APY", "Stablecoin supply; regulatory event dates", "T-bill yield"),
+    ("Lending activity", "Loan growth in tokens; utilization; borrow APR; net supplied flows", "", "Active borrowers"),
+    ("Revenue", "Revenue and fees; buyback regime", "GHO supply", "Market cap / revenue"),
+    ("Leverage", "stETH − WETH borrow spread", "Liquidations", "Perp funding; bad debt; governance votes"),
+    ("Macro & regulation", "USDC deposit APY", "T-bill yield (FRED); stablecoin supply; regulatory event dates", ""),
 ]
-heads = [("Family", NAVY), ("Have it", GREEN), ("Source found, not built", BLUE), ("No source yet", GOLD)]
+heads = [("Family", NAVY), ("Have it", GREEN), ("Source found, not built", BLUE), ("Cut: no source", GOLD)]
 widths = [2.55, 4.05, 2.55, 2.97]
 tbl = d.shapes.add_table(len(rows) + 1, 4, Inches(0.60), Inches(2.00), Inches(sum(widths)), Inches(3.55)).table
 for j, w in enumerate(widths):
@@ -422,7 +422,7 @@ text(d, 7.02, 5.95, 5.5, 0.85,
        ("five smaller chains only have pool rates from Nov 2025, and V4 has six months of data.", {})]],
      size=12.5, anchor=MSO_ANCHOR.MIDDLE)
 footer(d, "Pipeline coverage report (reports/coverage.md) against the Part 3 feature list")
-notes(d, "Speaker script, approximately 40 seconds\n\nThis bridges into the forecasting part. Most of what the model needs we already have: prices, loan growth in tokens, utilization, rates, revenue and the buyback periods. GHO supply, liquidations, stablecoin supply and the regulatory event dates have sources but aren't built in yet. Seven features still need a source, mostly the leverage and governance ones.\n\nNext I'm building the weekly dataset, with weeks ending Sunday at midnight UTC so nothing from the future leaks in. Two caveats: five smaller chains only have pool rates from November 2025, and V4 only has six months of data.\n\nResearch notes\nHave it: daily_prices, pool_panel (borrowed_qty, supplied_qty, utilization, borrow_apr), protocol_chain_daily (revenue_usd, fees_usd, holders_revenue_usd), events.csv. Source found: DefiLlama stablecoins API (GHO id 118, aggregate supply), Aave subgraph liquidationCalls, regulatory event dates from the research outline (Part 3 notes). No source yet: AAVE circulating supply history, perp funding history, bad debt, looped-borrowing measure, governance vote calendar, T-bill yield series.\n" + f"{REPO}/tree/{REPO_COMMIT}")
+notes(d, "Speaker script, approximately 40 seconds\n\nThis bridges into the forecasting part. Most of what the model needs we already have: prices, loan growth in tokens, utilization, rates, revenue and the buyback periods. GHO supply, liquidations, the T-bill yield, stablecoin supply and the regulatory event dates have sources but aren't built in yet. We cut the five features we couldn't find data for, like perp funding and bad debt. For looped borrowing we use the stETH versus WETH borrow spread instead, which we've already built.\n\nNext I'm building the weekly dataset, with weeks ending Sunday at midnight UTC so nothing from the future leaks in. Two caveats: five smaller chains only have pool rates from November 2025, and V4 only has six months of data.\n\nResearch notes\nHave it: daily_prices, pool_panel (borrowed_qty, supplied_qty, utilization, borrow_apr), protocol_chain_daily (revenue_usd, fees_usd, holders_revenue_usd), events.csv. Built since: h5_spread.csv (stETH yield vs. WETH borrow rate), the looped-borrowing proxy. Source found: DefiLlama stablecoins API (GHO id 118, aggregate supply), Aave subgraph liquidationCalls, FRED DTB3 (3-month T-bill, no key), regulatory event dates from the research outline (Part 3 notes). Cut, no source: active borrowers, AAVE market cap history, perp funding, bad debt, governance vote calendar.\n" + f"{REPO}/tree/{REPO_COMMIT}")
 
 # ------------------------------------------------------------------ Part 3 slides
 
@@ -525,6 +525,15 @@ REWORD = {
     "Zero or historical-mean forecast": "Guess zero, or the average",
     "OLS on lagged AAVE, BTC, ETH & momentum": "Regression on last week's AAVE, BTC, ETH",
     "M1 + Aave factors · OLS, Ridge, Lasso": "M1 plus Aave data · OLS, Ridge, Lasso",
+    # Features trimmed to what we can source (team decision, Nov 2026)
+    "Loans outstanding growth\nUtilization / APR\nNet supplied flows\nActive borrowers":
+        ["Loans outstanding growth", "Utilization / APR", "Net supplied flows"],
+    "Revenue & valuation": "Revenue",
+    "Revenue surprise\nMarket cap / revenue\nGHO supply growth\nBuyback regime":
+        ["Revenue surprise", "GHO supply growth", "Buyback regime"],
+    "Leverage & governance": "Leverage",
+    "Perp funding rate\nLiquidations, bad debt\nLooped borrowing\nGovernance votes":
+        ["Liquidations", "stETH − WETH borrow spread"],
     # Part 3: testing
     "Success bar: M2 beats M1 on R²ₒₛ, the Diebold–Mariano test is significant, and the gain holds in more than one regime.":
         "It's a win if M2 beats M1 on unseen weeks, the gap is significant, and it holds in more than one kind of market.",
@@ -550,16 +559,19 @@ REWORD = {
 RUN_EDITS = {  # mixed-format lines: replace runs one by one
     "Key test of H4:  M2 vs. M1  on identical test weeks. M1 vs. M0 checks market predictability; M3 vs. M2 checks nonlinearity.":
         ["The test that matters:  M2 vs. M1  ",
-         "on the same weeks. M1 vs. M0 tests the market alone; M3 vs. M2 tests a nonlinear model."],
+         "on the same weeks. M1 vs. M0 tests whether the market alone predicts anything."],
 }
 
 
 def set_paragraphs(shape, lines):
-    for p, line in zip(shape.text_frame.paragraphs, lines):
+    paras = list(shape.text_frame.paragraphs)
+    for p, line in zip(paras, lines):
         runs = list(p.runs)
         runs[0].text = line
         for r in runs[1:]:
             r._r.getparent().remove(r._r)
+    for p in paras[len(lines):]:  # fewer lines than before: drop the rest
+        p._p.getparent().remove(p._p)
 
 
 team_slides = [fund[0]] + fund[1:] + p3
@@ -582,6 +594,21 @@ for sl in team_slides:
             hits.add(t)
 missing = (set(REWORD) | set(RUN_EDITS)) - hits
 assert not missing, f"rewording keys not found: {missing}"
+
+# M3 (tree models) dropped by team decision, Nov 2026: remove its box and spread M0–M2 across the row.
+shapes = {sh.name: sh for sh in p3[0].shapes}
+for name in ("box-61", "text-62", "text-63", "text-64"):
+    el = shapes[name]._element
+    el.getparent().remove(el)
+bw = (12.13 - 2 * 0.18) / 3
+for i, (bx, label, title, desc) in enumerate([("box-49", "text-50", "text-51", "text-52"),
+                                               ("box-53", "text-54", "text-55", "text-56"),
+                                               ("box-57", "text-58", "text-59", "text-60")]):
+    x0 = 0.60 + i * (bw + 0.18)
+    shapes[bx].left, shapes[bx].width = Inches(x0), Inches(bw)
+    shapes[label].left = Inches(x0 + 0.20)
+    for n in (title, desc):
+        shapes[n].left, shapes[n].width = Inches(x0 + 0.95), Inches(bw - 1.15)
 
 PIPE = f"\n\nData pipeline\n{REPO}/tree/{REPO_COMMIT}"
 TEAM_NOTES = [
@@ -627,12 +654,12 @@ Quarter-start USD balances from protocol_chain_daily.csv, Jan 2024 to Oct 2026."
 
 Now the forecasting part. We're trying to predict next week's AAVE return using only what we know by Sunday midnight UTC, so nothing from the future leaks in. That's about two hundred weeks of data from 2023 on.
 
-The inputs come in five groups: market data, which is our benchmark; lending activity, which is the main one; revenue; leverage and governance; and macro and regulation. Balances are measured in tokens, for the reason Abhinav just showed.
+The inputs come in five groups: market data, which is our benchmark; lending activity, which is the main one; revenue; leverage; and macro and regulation. We only kept features we can actually get data for. Balances are measured in tokens, for the reason Abhinav just showed.
 
-Then we build up four models: guess zero, use the market only, add Aave data, and try a nonlinear model. The test that matters is the third against the second: does Aave data help beyond the market?
+Then we build up three models: guess zero, use the market only, and add Aave data. The test that matters is the third against the second: does Aave data help beyond the market? We dropped tree models, since with about two hundred weeks they'd mostly overfit.
 
 Research notes and sources
-Research outline sections 3.2-3.3 and 5.1-5.2; Harré et al.; Cornelli et al. (2024); Ahmed & Aldasoro (2026); Hoang (2026). With about 200 weeks, collinear inputs are screened with VIF and Lasso selects."""),
+Research outline sections 3.2-3.3 and 5.1-5.2; Harré et al.; Cornelli et al. (2024); Ahmed & Aldasoro (2026); Hoang (2026). With about 200 weeks, collinear inputs are screened with VIF and Lasso selects. Tree models (Random Forest, XGBoost) were dropped as an overfitting risk. Features without a data source were cut; the stETH − WETH borrow spread (reports/h5_borrow_and_stake.md) stands in for looped borrowing."""),
     (p3[1], """Speaker script, approximately 1 minute
 
 To score the models fairly, we only ever test on weeks they haven't seen. We train on 2023, test on the next quarter, then add that quarter to the training data and repeat, about eleven times through 2026.

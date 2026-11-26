@@ -122,3 +122,11 @@ LLAMA_BLOCK_CHAIN = {
     "OP Mainnet": "optimism", "Gnosis": "xdai", "BSC": "bsc", "Base": "base", "Scroll": "scroll",
     "ZKsync Era": "era", "Linea": "linea", "Sonic": "sonic", "Monad": "monad",
 }
+
+# H5 borrow-and-stake worked example (Ethereum WETH vs. Lido stETH).
+LIDO_STETH_POOL = "747c1d2a-c668-4682-b9f9-296708a3dd90"  # DefiLlama yields pool id
+WETH_ETHEREUM = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+H5_V3_FROM = "2023-01-28"  # WETH rate comes from v3 Core from this day, v2 Core before it
+# Capacity dates, all Sundays at 00:00 UTC: early v3 with the spread open; the
+# rsETH exploit, when the WETH rate spiked; the latest Sunday in the panel.
+H5_DATES = ["2023-04-02", "2026-04-19", "2026-11-15"]

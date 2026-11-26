@@ -8,6 +8,7 @@ import time
 
 from .config import (ALL_SUBGRAPHS, API_ONLY_MARKETS, DAY, LLAMA_BLOCK_CHAIN, LLAMA_FEE_SLUGS, LLAMA_VERSION_SLUGS,
                      SUBGRAPH_START, V4_CHAIN_IDS)
+from . import h5
 from .fetch import aave_api, blocks, coinbase, defillama, thegraph
 
 
@@ -72,6 +73,7 @@ def main(refresh: bool = False):
                     need[addr] = min(need.get(addr, ts), ts)
         got = sum(1 for addr, ts in need.items() if defillama.coin_chart(f"{key}:{addr}", ts - DAY, today + DAY, refresh))
         print(f"  {chain}: DefiLlama prices found for {got} of {len(need)} tokens without a usable oracle price")
+    h5.fetch(refresh)
     print("Done.")
 
 

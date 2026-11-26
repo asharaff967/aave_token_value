@@ -1,6 +1,6 @@
 # Data quality log
 
-Rebuilt 2026-11-17 20:03 UTC by `make build`. Nothing is forward filled or interpolated. Every gap the pipeline found is listed here (385 findings).
+Rebuilt 2026-11-26 04:16 UTC by `make build`. Nothing is forward filled or interpolated. Every gap the pipeline found is listed here (387 findings).
 
 ## DefiLlama protocol/aave-v3
 
@@ -431,3 +431,15 @@ Rebuilt 2026-11-17 20:03 UTC by `make build`. Nothing is forward filled or inter
 | Arbitrum v3 Core USDC | Two reserves share this symbol | The smaller one is renamed 'USDC (0xff97)' |
 | OP Mainnet v3 Core USDC | Two reserves share this symbol | The smaller one is renamed 'USDC (0x7f5c)' |
 | Polygon v3 Core USDC | Two reserves share this symbol | The smaller one is renamed 'USDC (0x2791)' |
+
+## DefiLlama yields
+
+| Series | Issue | Action |
+|---|---|---|
+| Lido stETH yield | 14 one-day spike(s) more than 2 points from the 7-day median: 2022-11-13 (10.2%), 2022-11-14 (10.2%), 2022-11-15 (10.1%), 2022-11-17 (5.5%), 2022-11-18 (5.2%), 2022-11-19 (4.8%), 2022-11-26 (7.7%), 2024-01-04 (5.2%), 2024-08-05 (9.9%), 2025-02-03 (11.8%), 2025-04-07 (7.3%), 2025-10-11 (7.1%), 2026-03-13 (4.6%), 2026-10-30 (15.1%) | Kept in steth_yield_raw; the spread uses the 7-day median |
+
+## H5 spread
+
+| Series | Issue | Action |
+|---|---|---|
+| stETH − WETH | 5 day(s) without both a 7-day yield and a borrow rate | Left missing |

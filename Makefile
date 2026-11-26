@@ -1,6 +1,6 @@
 PY := PYTHONPATH=src .venv/bin/python
 
-.PHONY: fetch refresh build test
+.PHONY: fetch refresh build h5 test
 
 # Download raw data. Cached responses are reused.
 fetch:
@@ -13,6 +13,10 @@ refresh:
 # Rebuild all processed data, charts and reports from data/raw. No network.
 build:
 	$(PY) -m aave_pipeline.build
+
+# H5 borrow-and-stake worked example only (fetches its few inputs if not cached).
+h5:
+	$(PY) -m aave_pipeline.h5
 
 test:
 	$(PY) -m pytest -q

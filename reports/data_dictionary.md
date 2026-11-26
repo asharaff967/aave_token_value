@@ -90,6 +90,8 @@ Key: `date, chain`.
 | `panel_vs_defillama.csv` | Panel totals against DefiLlama by version on one date, with the percentage gap |
 | `protocol_chain_daily.csv` | DefiLlama only, key `date, chain`: `tvl_usd`, `borrowed_usd`, `supplied_usd` (= TVL + borrowed), `fees_usd`, `revenue_usd`, `supply_side_revenue_usd`, `holders_revenue_usd` (AAVE buybacks). All versions, back to 2020 |
 | `protocol_chain_version_daily.csv` | The same split by `version` (`v1`, `v2`, `v3`, `v3-horizon`, `v4`, `aptos`, `arc`) |
+| `h5_spread.csv` | H5, one row per day from May 2022: `steth_yield_raw` (Lido, DefiLlama), `steth_yield_7d` (trailing 7-day median), `weth_borrow_apr` (daily average; Ethereum v2 Core until 2023-01-27, v3 Core after, named in `version`), `spread` = `steth_yield_7d − weth_borrow_apr`, plus WETH `utilization`, `supplied_qty`, `borrowed_qty`. Annual rates as fractions |
+| `h5_capacity.csv` | H5 capacity ΔB on the three dates in `config.H5_DATES`: the on-chain rate curve (`u_opt`, `base`, `slope1`, `slope2`), Aave's utilization (debt ÷ (debt + pool cash)), `breakeven_utilization`, `delta_b_weth`, `delta_b_usd`. Definitions in `reports/h5_borrow_and_stake.md` |
 | `pools_phase2_daily.csv` | The 15 pools used in `meeting_summary.md`, same columns as the pool panel |
 | `data/reference/events.csv` | `date, event, source` |
 | `data/reference/asset_groups.csv` | Every asset symbol with its group |
