@@ -93,6 +93,9 @@ Key: `date, chain`.
 | `h5_spread.csv` | H5, one row per day from May 2022: `steth_yield_raw` (Lido, DefiLlama), `steth_yield_7d` (trailing 7-day median), `weth_borrow_apr` (daily average; Ethereum v2 Core until 2023-01-27, v3 Core after, named in `version`), `spread` = `steth_yield_7d − weth_borrow_apr`, plus WETH `utilization`, `supplied_qty`, `borrowed_qty`. Annual rates as fractions |
 | `h5_capacity.csv` | H5 capacity ΔB on the three dates in `config.H5_DATES`: the on-chain rate curve (`u_opt`, `base`, `slope1`, `slope2`), Aave's utilization (debt ÷ (debt + pool cash)), `breakeven_utilization`, `delta_b_weth`, `delta_b_usd`. Definitions in `reports/h5_borrow_and_stake.md` |
 | `pools_phase2_daily.csv` | The 15 pools used in `meeting_summary.md`, same columns as the pool panel |
+| `weekly_panel.csv` | One row per week, dated by its Sunday 00:00 UTC cutoff. Week-t returns (`r_aave`, `r_btc`, `r_eth`), `target` (next week's AAVE log return) and every forecasting feature; definitions in `src/aave_pipeline/forecast/weekly.py` and Table 1 of `reports/forecasting.md`. Lending growth is in tokens, each pool valued at its price a week earlier, over pools present in both weeks |
+| `forecast_predictions.csv`, `forecast_scores.csv`, `forecast_tests.csv`, `forecast_robustness.csv`, `historical_regressions.csv` | Walk-forward forecasts per test week and model, and the result tables of `reports/forecasting.md` |
 | `data/reference/events.csv` | `date, event, source` |
+| `data/reference/regulatory_events.csv` | `date, type` (`enforcement` or `clarity`), `event, source` |
 | `data/reference/asset_groups.csv` | Every asset symbol with its group |
 | `data/reference/reserves_snapshot.csv` | Every v3 and v4 reserve as of 2026-11-15 from the Aave APIs |

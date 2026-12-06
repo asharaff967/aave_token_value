@@ -4,3 +4,7 @@ pyarrow
 matplotlib
 pytest
 python-dotenv
+scikit-learn
+statsmodels
+scipy
+python-pptx

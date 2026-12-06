@@ -1,0 +1,6 @@
+check,weeks,R2_M1_ols,R2_M2_ols,R2_M2_ridge,CW_p_ridge
+"Main: 1-week horizon, expanding window",149,-0.10494202,-0.44285546,-0.0007885804,0.84619959
+4-week horizon,146,-0.20419527,-0.79850707,-0.1302911,0.95031158
+Rolling 52-week window,149,-0.23353412,-1.5790456,-0.053207436,0.89862004
+Features winsorized at 1% / 99% (training quantiles),149,-0.10796459,-0.26997598,-0.0005006611,0.69314331
+Drop the rsETH crash weeks (Apr 2026) from training and testing,145,-0.10587586,-0.42963089,-0.00073290668,0.81658587

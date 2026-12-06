@@ -40,3 +40,10 @@ def yield_chart(pool: str, name: str, refresh: bool = False):
     """Daily yield history for one DefiLlama yields pool (for example Lido stETH)."""
     return cached_request(SRC, f"yields_{name}", f"https://yields.llama.fi/chart/{pool}",
                           refresh=refresh, min_interval=1.0)
+
+
+def stablecoin_chart(name: str, stablecoin_id: str | None = None, refresh: bool = False):
+    """Daily circulating supply: all stablecoins, or one (GHO is id 118). Dates are unix 00:00 UTC."""
+    params = {"stablecoin": stablecoin_id} if stablecoin_id else None
+    return cached_request(SRC, f"stablecoins_{name}", "https://stablecoins.llama.fi/stablecoincharts/all",
+                          params=params, refresh=refresh, min_interval=1.0)

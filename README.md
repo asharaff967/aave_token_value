@@ -43,6 +43,8 @@ make test
 | `reports/coverage.md` | What each data source provides, tested |
 | `reports/data_quality.md` | Every gap found. Nothing is forward filled |
 | `reports/meeting_summary.md` | Phase 2 summary for the team meeting |
+| `reports/forecasting.md` | Weekly panel, H2/H3 historical regressions, H4 walk-forward forecasts, robustness (`make models`) |
+| `src/aave_pipeline/forecast/` | Weekly panel (`weekly.py`), models (`models.py`), test statistics (`stats.py`), report (`report.py`) |
 | `reports/h5_borrow_and_stake.md` | H5 worked example: stETH vs. WETH spread and capacity ΔB on three dates (`make h5`) |
 | `src/aave_pipeline/fetch/` | One module per source. Raw responses are saved with their pull time |
 | `src/aave_pipeline/transform/` | Cleaning only. Reads `data/raw/`, no network |
@@ -55,6 +57,12 @@ CSV copies of the three main tables are written next to the parquet files. `pool
 - All timestamps are UTC, daily, at a 00:00 cutoff. Stocks dated D are the state at D 00:00. Flows and average rates dated D cover the day starting at D 00:00.
 - Revenue per pool is an estimate (borrowed × average borrow rate × reserve factor) and is labeled as such everywhere.
 
-## Adding the weekly regression panel (Phase 4, not built)
+## Weekly panel and forecasting models (Phase 4)
 
-Add a `transform/weekly.py` that reads the three processed tables and `events.csv`, and call it from `build.py`. Weeks end Sunday 00:00 UTC; see the date conventions in `reports/data_dictionary.md` for which daily rows are observable by a given cutoff.
+```
+make models
+```
+
+Reads `data/processed/` (run `make build` first on a fresh clone) plus three small public series, downloaded once and cached in `data/raw/`: the 3-month T-bill (FRED `DTB3`) and total and GHO stablecoin supply (DefiLlama). Writes `data/processed/weekly_panel.csv`, the `forecast_*.csv` and `historical_regressions.csv` results, `reports/forecasting.md` and `reports/charts/f3_cumulative_sse_gap.png`.
+
+Weeks end Sunday 00:00 UTC. A row dated S uses stocks dated up to S and flows dated up to S − 1 day; `tests/test_forecast.py` checks this by changing every input after the cutoff and confirming the features do not move. Regulatory event dates are in `data/reference/regulatory_events.csv`.
