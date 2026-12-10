@@ -1,0 +1,24 @@
+,,"Table 9 (3), rebuilt"
+const,coef,0.00277054
+const,se,0.00719536
+const,t,0.385045
+r_eth,coef,0.98508
+r_eth,se,0.132681
+r_eth,t,7.42441
+r_btc,coef,0.0296
+r_btc,se,0.184656
+r_btc,t,0.160298
+loan_g,coef,0.289916
+loan_g,se,0.159293
+loan_g,t,1.82002
+buyback,coef,-0.0147534
+buyback,se,0.0123289
+buyback,t,-1.19665
+loan_x_buyback,coef,-0.545968
+loan_x_buyback,se,0.262755
+loan_x_buyback,t,-2.07786
+d_usdc_borrow,coef,-0.257177
+d_usdc_borrow,se,0.43785
+d_usdc_borrow,t,-0.587363
+N,,197
+adj_R2,,0.550436
