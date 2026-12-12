@@ -42,9 +42,12 @@ def add_columns(w: pd.DataFrame, panel: pd.DataFrame, prices: pd.DataFrame) -> p
     w["loan_x_buyback"] = w["loan_g"] * w["buyback"]
     w["loan_x_usdc_gt8"] = w["loan_g"] * w["usdc_gt8"]
     w["loan_x_v4"] = w["loan_g"] * w["v4"]
-    lp = np.log(prices.set_index("date")["aave_usd"].reindex(cut))
+    # Look-backs come from the full daily price history, so the 8- and 12-week windows are defined from the first
+    # sample week. (Shifting the weekly cutoff grid, which starts only 5 weeks before the sample, left them missing
+    # for the first 3 and 7 weeks and silently shortened those models' training windows.)
+    lp = np.log(prices.set_index("date")["aave_usd"])
     for k in (2, 4, 8, 12):
-        w[f"mom{k}_aave"] = w["date"].map(lp - lp.shift(k))
+        w[f"mom{k}_aave"] = w["date"].map(lp - lp.shift(7 * k, freq="D").reindex(lp.index))
     return w
 
 
