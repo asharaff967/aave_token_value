@@ -49,6 +49,7 @@ make test
 | `src/aave_pipeline/fetch/` | One module per source. Raw responses are saved with their pull time |
 | `src/aave_pipeline/transform/` | Cleaning only. Reads `data/raw/`, no network |
 | `src/aave_pipeline/build.py` | Runs the transforms, charts and reports |
+| `literature_review/README.md` | Links to the papers we read |
 
 CSV copies of the three main tables are written next to the parquet files. `pool_panel.csv` is too large for GitHub and is not committed; `make build` recreates it.
 
